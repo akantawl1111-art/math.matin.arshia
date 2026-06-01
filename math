@@ -1,0 +1,1870 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دستیار معلم ریاضی | سامانه یکپارچه نهایی</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ==================== استایل‌های اصلی ==================== */
+    * { font-family: 'Vazirmatn', sans-serif; }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body { 
+      background: linear-gradient(135deg, #0a0a15 0%, #0f0020 100%);
+      overflow-y: auto;
+      color: #e0e0e0;
+    }
+    
+    /* رنگ‌های نئونی */
+    .neon-green { color: #39ff14; text-shadow: 0 0 20px #39ff14, 0 0 40px #39ff14; }
+    .neon-cyan { color: #00ffff; text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; }
+    .neon-pink { color: #ff10f0; text-shadow: 0 0 20px #ff10f0, 0 0 40px #ff10f0; }
+    .neon-yellow { color: #ffff00; text-shadow: 0 0 20px #ffff00, 0 0 40px #ffff00; }
+    
+    /* کارت‌ها */
+    .card {
+      background: rgba(10, 10, 20, 0.9);
+      border: 2px solid;
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+    .card:hover { transform: translateY(-5px); filter: brightness(1.3); }
+    .card-7 { border-color: #39ff14; box-shadow: 0 0 15px rgba(57,255,20,0.3); }
+    .card-8 { border-color: #00ffff; box-shadow: 0 0 15px rgba(0,255,255,0.3); }
+    .card-9 { border-color: #ff10f0; box-shadow: 0 0 15px rgba(255,16,240,0.3); }
+    
+    /* نوار پیشرفت */
+    .progress-bar {
+      background: linear-gradient(90deg, #39ff14 0%, #00ffff 50%, #ff10f0 100%);
+      height: 8px;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+    
+    /* دکمه‌ها */
+    .btn {
+      padding: 10px 20px;
+      border: 2px solid;
+      border-radius: 8px;
+      background: rgba(10, 10, 20, 0.8);
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      color: inherit;
+    }
+    .btn:hover { transform: scale(1.05); filter: brightness(1.4); }
+    .btn-7 { border-color: #39ff14; color: #39ff14; }
+    .btn-8 { border-color: #00ffff; color: #00ffff; }
+    .btn-9 { border-color: #ff10f0; color: #ff10f0; }
+    .back-btn { border-color: #ff6b6b !important; color: #ff6b6b !important; }
+
+    /* جعبه placeholder برای فایل‌ها */
+    .pdf-placeholder {
+      background: linear-gradient(135deg, rgba(57,255,20,0.1), rgba(0,255,255,0.1));
+      border: 2px dashed rgba(255,255,255,0.3);
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e0e0e0;
+    }
+    .pdf-placeholder:hover { border-color: #39ff14; background: linear-gradient(135deg, rgba(57,255,20,0.2), rgba(0,255,255,0.2)); }
+
+    /* کارت نویسنده */
+    .author-card {
+      background: linear-gradient(135deg, rgba(255,16,240,0.1), rgba(0,255,255,0.1));
+      border: 2px solid #39ff14;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* عکس نویسنده */
+    .author-img {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #39ff14, #00ffff);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      border: 3px solid #ff10f0;
+      overflow: hidden;
+      object-fit: cover;
+    }
+    .author-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* دکمه‌های ناوبری تب */
+    .nav-btn {
+      padding: 8px 16px;
+      border: 2px solid #39ff14;
+      color: #39ff14;
+      background: rgba(10,10,20,0.8);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      margin-bottom: 10px;
+    }
+    .nav-btn:hover, .nav-btn.active { background: #39ff14; color: #0a0a15; text-shadow: none; }
+
+    /* تب‌های بخش‌ها */
+    .section-tab { display: none; }
+    .section-tab.active { display: block; }
+    .chapter-title { color: #ffff00; text-shadow: 0 0 15px #ffff00; }
+    p { color: #e0e0e0; }
+    span { color: inherit; }
+
+    /* ==================== استایل‌های لاگین ==================== */
+    .login-box {
+      background: rgba(10,10,20,0.95);
+      border: 2px solid #39ff14;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 450px;
+      margin: 100px auto;
+      box-shadow: 0 0 50px rgba(57,255,20,0.3);
+    }
+    
+    /* نشان کاربر */
+    .user-badge {
+      background: linear-gradient(135deg, #39ff14, #00ffff);
+      color: #000;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: bold;
+      display: inline-block;
+    }
+    
+    .role-badge {
+      background: rgba(0,0,0,0.6);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+    
+    /* دسترسی‌ها - فقط معلم می‌تواند دکمه‌های افزودن را ببیند */
+    .student-view .admin-only, .student-view .add-btn, .teacher-view .support-only, .supporter-view .teacher-only, .supporter-view .admin-only, .supporter-view .add-btn {
+      display: none !important;
+    }
+    
+    .supervisor-view .all-access { display: block; }
+    
+    /* جدول نمرات */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; text-align: center; border-bottom: 1px solid #39ff14; }
+    th { background: rgba(57,255,20,0.2); color: #39ff14; }
+    .score-input { width: 70px; padding: 5px; background: rgba(255,255,255,0.1); border: 1px solid #39ff14; border-radius: 4px; color: white; text-align: center; }
+    .negative-score { background: rgba(255,0,0,0.3); border-color: #ff0000; }
+    
+    /* ==================== پخش زنده ==================== */
+    .live-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.95);
+      border: 2px solid #ff10f0;
+      border-radius: 20px;
+      padding: 20px;
+      z-index: 200;
+      display: none;
+      width: 800px;
+      max-width: 90%;
+      box-shadow: 0 0 50px rgba(255,16,240,0.5);
+    }
+    .live-video { width: 100%; background: #000; border-radius: 10px; margin-bottom: 15px; }
+    video { width: 100%; border-radius: 10px; background: #000; }
+    
+    /* ==================== چت پشتیبانی ==================== */
+    .chat-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #39ff14, #00ffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 20px #39ff14;
+      z-index: 100;
+      transition: all 0.3s;
+    }
+    .chat-btn:hover { transform: scale(1.1); }
+    .chat-window {
+      position: fixed;
+      bottom: 90px;
+      left: 20px;
+      width: 350px;
+      height: 500px;
+      background: rgba(10,10,30,0.95);
+      border: 2px solid #39ff14;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      z-index: 101;
+      box-shadow: 0 0 30px rgba(57,255,20,0.3);
+    }
+    .chat-header { padding: 15px; border-bottom: 1px solid #39ff14; font-weight: bold; display: flex; justify-content: space-between; }
+    .chat-messages { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .chat-input-area { padding: 15px; border-top: 1px solid #39ff14; display: flex; gap: 10px; }
+    .chat-input-area input { flex: 1; padding: 8px; background: rgba(0,0,0,0.5); border: 1px solid #39ff14; border-radius: 20px; color: white; }
+    .message { padding: 8px 12px; border-radius: 15px; max-width: 80%; }
+    .message-user { background: linear-gradient(135deg, #39ff14, #00ffff); color: #000; align-self: flex-end; }
+    .message-bot { background: rgba(255,255,255,0.1); border: 1px solid #39ff14; align-self: flex-start; }
+    .message-teacher { background: linear-gradient(135deg, #ff10f0, #ff7f00); color: #fff; align-self: flex-start; }
+    
+    /* ==================== ارتباط با معلم ==================== */
+    .teacher-chat-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff10f0, #ff7f00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 20px #ff10f0;
+      z-index: 100;
+      transition: all 0.3s;
+    }
+    .teacher-chat-btn:hover { transform: scale(1.1); }
+    .teacher-chat-window {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 380px;
+      height: 550px;
+      background: rgba(10,10,30,0.95);
+      border: 2px solid #ff10f0;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      z-index: 101;
+      box-shadow: 0 0 30px rgba(255,16,240,0.3);
+    }
+    .question-item {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-right: 3px solid #ff10f0;
+    }
+    .answer-input {
+      width: 100%;
+      padding: 8px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid #ff10f0;
+      border-radius: 20px;
+      color: white;
+      margin-top: 8px;
+    }
+    
+    /* ==================== اطلاع رسانی و گروه چت ==================== */
+    .news-item {
+      background: rgba(57,255,20,0.1);
+      border-right: 3px solid #39ff14;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+    }
+    .group-chat-message {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      background: rgba(0,255,255,0.05);
+      border-right: 2px solid #00ffff;
+    }
+    
+    /* ==================== برنامه ریزی تحصیلی ==================== */
+    .study-plan-item {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .plan-checkbox { width: 24px; height: 24px; cursor: pointer; accent-color: #39ff14; }
+    .teacher-plan-card {
+      background: linear-gradient(135deg, rgba(57,255,20,0.1), rgba(0,255,255,0.1));
+      border: 1px solid #39ff14;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    
+    /* ==================== ماشین حساب حل معادله ==================== */
+    .equation-solver {
+      background: linear-gradient(135deg, rgba(57,255,20,0.15), rgba(0,255,255,0.15));
+      border: 1px solid #00ffff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .equation-input {
+      background: rgba(0,0,0,0.5);
+      border: 1px solid #00ffff;
+      border-radius: 8px;
+      padding: 10px;
+      color: white;
+      width: 100%;
+      direction: ltr;
+      text-align: left;
+    }
+    
+    body { box-sizing: border-box; }
+  </style>
+</head>
+<body>
+
+<!-- ==================== پنل ورود (لاگین) ==================== -->
+<div id="login-panel" class="fixed inset-0 z-50 flex items-center justify-center" style="background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);">
+  <div class="login-box text-center">
+    <div class="text-5xl mb-4">🧙‍♂️</div>
+    <h1 class="text-3xl neon-cyan mb-6">دستیار معلم ریاضی</h1>
+    <p class="text-gray-300 mb-6">لطفاً رمز خود را وارد کنید</p>
+    <input type="password" id="login-password" class="w-full p-3 rounded-lg bg-black/50 border border-green-500 text-white text-center text-xl mb-4" placeholder="رمز عبور">
+    <button onclick="attemptLogin()" class="btn btn-7 w-full">🚪 ورود</button>
+    <p class="text-xs text-gray-500 mt-4">معلم هفتم: 13611361 | هشتم: 13621362 | نهم: 13631363 | ناظم: 1350 | پشتیبان: 1244 | دانش‌آموزان: 1500 تا 1600</p>
+  </div>
+</div>
+
+<!-- ==================== برنامه اصلی سایت ==================== -->
+<div id="main-app" style="display: none;">
+<div class="py-8 px-4" id="app-container">
+
+   <!-- ==================== هدر سایت ==================== -->
+   <div class="max-w-6xl mx-auto mb-8">
+    <div class="flex justify-between items-center flex-wrap gap-4 mb-4">
+      <h1 class="text-4xl neon-cyan">🧙‍♂️ دستیار معلم ریاضی</h1>
+      <div class="flex items-center gap-3">
+        <span id="user-name-display" class="user-badge"></span>
+        <span id="user-role-display" class="role-badge"></span>
+        <span id="user-class-display" class="role-badge"></span>
+        <button onclick="logout()" class="btn back-btn py-1 px-3 text-sm">🚪 خروج</button>
+      </div>
+    </div>
+    <p class="text-center text-gray-400 mb-6">ساخت شده توسط: <span class="neon-green">محمد متین بیاتی</span> و <span class="neon-pink">ارشیا فرامرزی</span></p>
+    <div class="flex justify-center gap-4 flex-wrap mb-6">
+     <div class="card card-8"><div class="text-sm text-gray-300 mb-1">امتیاز</div><div id="score" class="text-3xl neon-cyan">0</div></div>
+     <div class="card card-7"><div class="text-sm text-gray-300 mb-1">فصل‌های تکمیل شده</div><div id="chapters-done" class="text-3xl neon-green">0</div></div>
+    </div>
+   </div>
+
+   <!-- ==================== منوی ناوبری اصلی ==================== -->
+   <div id="home-nav" class="max-w-6xl mx-auto mb-8">
+    <div class="grid md:grid-cols-9 gap-2">
+     <button onclick="goToHome()" class="btn btn-7 text-sm py-2">🏠 صفحه اصلی</button>
+     <button onclick="goToGrades()" class="btn btn-8 text-sm py-2">📚 درس‌ها</button>
+     <button onclick="showAppliedMath()" class="btn btn-9 text-sm py-2">🔧 ریاضی کاربردی</button>
+     <button onclick="showPrimeTools()" class="btn text-sm py-2" style="border-color:#ffff00;color:#ffff00;">🔢 ابزارها</button>
+     <button onclick="goToGCDLCM()" class="btn text-sm py-2" style="border-color:#ff7f00;color:#ff7f00;">🔗 ک.م.م و ب.م.م</button>
+     <button onclick="openLiveStream()" class="btn text-sm py-2" style="border-color:#ff10f0;color:#ff10f0;">📺 پخش زنده</button>
+     <button onclick="showNotifications()" class="btn text-sm py-2" style="border-color:#39ff14;color:#39ff14;">📢 اطلاع رسانی</button>
+     <button onclick="showStudyPlan()" class="btn text-sm py-2" style="border-color:#00ffff;color:#00ffff;">📅 برنامه ریزی</button>
+     <button onclick="showEquationSolver()" class="btn text-sm py-2" style="border-color:#ff00ff;color:#ff00ff;">🧮 حل معادله</button>
+    </div>
+   </div>
+
+   <!-- ==================== صفحه اصلی ==================== -->
+   <div id="home-page" class="max-w-6xl mx-auto mb-8" style="display: none;">
+    <div class="grid md:grid-cols-4 gap-6">
+     <div class="card card-7" onclick="showAppliedMath()" style="cursor: pointer; text-align: center;"><div class="text-6xl mb-4">📐</div><h3 class="text-2xl neon-green mb-2">ریاضی کاربردی</h3><p class="text-gray-300 text-sm">کاربرد ریاضی در دنیای واقعی</p></div>
+     <div class="card card-8" onclick="goToPrimeGenerator()" style="cursor: pointer; text-align: center;"><div class="text-6xl mb-4">✨</div><h3 class="text-2xl neon-cyan mb-2">ساخت اعداد اول</h3><p class="text-gray-300 text-sm">فرمول اویلر برای اعداد اول</p></div>
+     <div class="card card-9" onclick="goToSieve()" style="cursor: pointer; text-align: center;"><div class="text-6xl mb-4">🔍</div><h3 class="text-2xl neon-pink mb-2">غربال اراتوستن</h3><p class="text-gray-300 text-sm">یافتن اعداد اول به روش غربال</p></div>
+     <div class="card card-7" onclick="goToDivisor()" style="cursor: pointer; text-align: center;"><div class="text-6xl mb-4">🧮</div><h3 class="text-2xl neon-green mb-2">شمارنده اعداد</h3><p class="text-gray-300 text-sm">یافتن شمارنده‌ها و بررسی اول/مرکب</p></div>
+    </div>
+    <!-- دکمه‌های اضافی صفحه اصلی -->
+    <div class="grid md:grid-cols-3 gap-6 mt-8">
+     <div class="card card-8 text-center" onclick="showNotifications()" style="cursor:pointer;"><div class="text-5xl mb-2">📢</div><h3 class="text-xl neon-cyan">اطلاع رسانی کلاس</h3><p class="text-gray-300 text-sm">پیام‌های مهم معلم</p></div>
+     <div class="card card-9 text-center" onclick="showGroupChat()" style="cursor:pointer;"><div class="text-5xl mb-2">💬</div><h3 class="text-xl neon-pink">گروه دانش‌آموزی</h3><p class="text-gray-300 text-sm">گفتگوی دانش‌آموزان با هم</p></div>
+     <div class="card card-7 text-center" onclick="showStudyPlan()" style="cursor:pointer;"><div class="text-5xl mb-2">📅</div><h3 class="text-xl neon-green">برنامه ریزی تحصیلی</h3><p class="text-gray-300 text-sm">مدیریت زمان و دروس</p></div>
+    </div>
+   </div>
+
+   <!-- ==================== ماشین حساب حل معادله ==================== -->
+   <div id="equation-solver-page" class="max-w-6xl mx-auto" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-8">
+     <h2 class="text-3xl neon-yellow mb-6">🧮 حل معادله</h2>
+     <p class="text-gray-300 mb-4">معادلات درجه اول و دوم را حل کنید. از متغیر x استفاده کنید.</p>
+     <div class="equation-solver">
+      <input type="text" id="equation-input" class="equation-input mb-4" placeholder="مثال: 2x + 5 = 15   یا   x^2 - 5x + 6 = 0">
+      <button onclick="solveEquation()" class="btn btn-8 w-full mb-4">📐 حل معادله</button>
+      <div id="equation-result" class="text-center p-4 bg-black/50 rounded-lg">
+       <p class="text-gray-400">نتیجه حل معادله در اینجا نمایش داده می‌شود.</p>
+      </div>
+      <p class="text-xs text-gray-400 text-center mt-4">⚠️ فرمت‌های پشتیبانی شده: 2x+5=15 ، x^2-5x+6=0 ، 3x=9 ، x/2=4</p>
+     </div>
+    </div>
+   </div>
+
+   <!-- ==================== اطلاع رسانی ==================== -->
+   <div id="notifications-page" class="max-w-6xl mx-auto" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-8">
+     <h2 class="text-3xl neon-yellow mb-6">📢 اطلاع رسانی کلاس</h2>
+     <div id="notifications-list" class="mb-6 max-h-96 overflow-y-auto"></div>
+     <div id="notification-input-area" class="teacher-only mt-4" style="display: none;">
+      <textarea id="notification-text" class="w-full p-3 bg-black/50 border border-green-500 rounded-lg text-white" rows="3" placeholder="پیام جدید بنویسید..."></textarea>
+      <button onclick="sendNotification()" class="btn btn-7 mt-3 w-full">📤 ارسال اطلاعیه</button>
+     </div>
+     <p id="no-notification-msg" class="text-gray-400 text-center py-4">هیچ اطلاعیه‌ای ثبت نشده است</p>
+    </div>
+   </div>
+
+   <!-- ==================== گروه چت دانش‌آموزی ==================== -->
+   <div id="groupchat-page" class="max-w-6xl mx-auto" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-9">
+     <h2 class="text-3xl neon-yellow mb-6">💬 گروه دانش‌آموزی (پایه)</h2>
+     <div id="groupchat-messages" class="mb-6 max-h-96 overflow-y-auto bg-black/30 rounded-lg p-4"></div>
+     <div class="flex gap-2 mt-4">
+      <input type="text" id="groupchat-input" class="flex-1 p-3 bg-black/50 border border-pink-500 rounded-lg text-white" placeholder="پیام خود را بنویسید...">
+      <button onclick="sendGroupMessage()" class="btn btn-9">ارسال</button>
+     </div>
+     <p class="text-xs text-gray-400 text-center mt-3">💡 این گروه فقط برای دانش‌آموزان پایه شماست</p>
+    </div>
+   </div>
+
+   <!-- ==================== برنامه ریزی تحصیلی ==================== -->
+   <div id="studyplan-page" class="max-w-6xl mx-auto" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-7">
+     <h2 class="text-3xl neon-yellow mb-6">📅 برنامه ریزی تحصیلی</h2>
+     <div id="teacher-plan-section" class="mb-8"></div>
+     <div id="student-plan-section">
+      <h3 class="text-xl neon-cyan mb-4">📝 برنامه شخصی من</h3>
+      <div id="student-plan-list" class="mb-4"></div>
+      <div class="flex gap-2 mt-4">
+       <input type="text" id="new-plan-subject" class="flex-1 p-2 bg-black/50 border border-green-500 rounded-lg text-white" placeholder="نام درس...">
+       <input type="text" id="new-plan-time" class="w-32 p-2 bg-black/50 border border-green-500 rounded-lg text-white" placeholder="ساعت...">
+       <button onclick="addStudyPlan()" class="btn btn-7">➕ افزودن</button>
+      </div>
+     </div>
+     <div id="teacher-write-plan" class="teacher-only mt-8" style="display: none;">
+      <h3 class="text-xl neon-pink mb-4">✍️ نوشتن برنامه پیشنهادی برای کلاس</h3>
+      <textarea id="teacher-plan-text" class="w-full p-3 bg-black/50 border border-pink-500 rounded-lg text-white" rows="4" placeholder="برنامه پیشنهادی خود را بنویسید..."></textarea>
+      <button onclick="saveTeacherPlan()" class="btn btn-9 mt-3 w-full">💾 ذخیره برنامه پیشنهادی</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- ==================== بخش انضباطی ناظم ==================== -->
+   <div id="discipline-page" class="max-w-6xl mx-auto" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-8">
+     <h2 class="text-3xl neon-yellow mb-6">⚖️ بخش انضباطی (ناظم)</h2>
+     <div id="discipline-students-list"></div>
+    </div>
+   </div>
+
+   <!-- ==================== ریاضی کاربردی (با لینک ویدیو) ==================== -->
+   <div id="applied-math-page" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-7">
+     <h2 class="text-3xl neon-yellow mb-6">📐 ریاضی کاربردی</h2>
+     <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <!-- بخش فیلم آموزشی -->
+      <div class="card card-8">
+       <h3 class="text-xl neon-cyan mb-4">🎥 فیلم آموزشی</h3>
+       <div id="applied-video-container" class="pdf-placeholder mb-4" style="min-height: 200px;">
+        <div id="applied-video-content"><div class="text-4xl mb-2">📹</div><p class="text-gray-300">فیلمی ثبت نشده است</p></div>
+       </div>
+       <div class="teacher-only">
+        <input type="text" id="video-url-input" class="w-full p-2 bg-black/50 border border-green-500 rounded-lg text-white mb-2" placeholder="لینک ویدیو (YouTube، آپارات، یا لینک مستقیم)...">
+        <button onclick="saveVideoUrl()" class="btn btn-7 w-full">💾 ذخیره لینک ویدیو</button>
+       </div>
+      </div>
+      <!-- بخش تصویر اطلاعاتی -->
+      <div class="card card-9">
+       <h3 class="text-xl neon-pink mb-4">🖼️ تصویر اطلاعاتی</h3>
+       <div id="applied-image-container" class="pdf-placeholder mb-4" style="min-height: 200px;">
+        <div id="applied-image-content"><div class="text-4xl mb-2">🖼️</div><p class="text-gray-300">تصویری ثبت نشده است</p></div>
+       </div>
+       <div class="teacher-only">
+        <input type="text" id="image-url-input" class="w-full p-2 bg-black/50 border border-pink-500 rounded-lg text-white mb-2" placeholder="لینک تصویر...">
+        <button onclick="saveImageUrl()" class="btn btn-9 w-full">💾 ذخیره لینک تصویر</button>
+       </div>
+      </div>
+     </div>
+     <!-- بخش توضیحات -->
+     <div class="bg-black/50 p-4 rounded-lg border border-yellow-400/30">
+      <h4 class="text-lg neon-yellow mb-3">📝 توضیحات</h4>
+      <div id="applied-description-display" class="text-gray-200 mb-3"></div>
+      <textarea id="applied-description" placeholder="توضیحات و نکات مهم درس..." class="teacher-only" style="width: 100%; height: 120px; padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid #39ff14; border-radius: 6px; color: #e0e0e0; display: none;"></textarea>
+      <button onclick="saveAppliedMath()" class="btn btn-7 mt-4 w-full teacher-only" style="display: none;">💾 ذخیره</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- ==================== ساخت اعداد اول ==================== -->
+   <div id="prime-generator-page" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-8">
+     <h2 class="text-3xl neon-yellow mb-6">✨ ساخت اعداد اول (فرمول اویلر)</h2>
+     <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <div class="card card-9">
+       <h3 class="text-xl neon-pink mb-4">🔧 تنظیمات</h3><label style="display: block; margin-bottom: 12px;"><span class="text-gray-300 block mb-2">تعداد رقم‌ها:</span><input type="number" id="prime-digits" value="2" min="1" max="5" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #39ff14; border-radius: 6px; color: #e0e0e0;"></label><button onclick="generatePrimes()" class="btn btn-7 w-full mb-4">🎯 تولید اعداد</button><button onclick="clearPrimeResults()" class="btn back-btn w-full">🔄 پاک کردن</button>
+      </div>
+      <div class="card card-7">
+       <h3 class="text-xl neon-green mb-4">📊 نتایج</h3>
+       <div id="prime-results" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 6px; border: 1px solid #39ff14; max-height: 300px; overflow-y: auto;"><p class="text-gray-400 text-center">منتظر جستجو...</p></div>
+      </div>
+     </div>
+     <div class="bg-cyan-900/20 p-4 rounded-lg border border-cyan-400/30 mb-6"><h4 class="text-lg neon-cyan mb-3">📐 فرمول اویلر</h4><p class="text-gray-200 mb-2">f(n) = n² + n + 41</p><p class="text-gray-300 text-sm">این فرمول برای مقادیر n از 0 تا 40 اعداد اول تولید می‌کند!</p></div>
+    </div>
+   </div>
+
+   <!-- ==================== غربال اراتوستن ==================== -->
+   <div id="sieve-page" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-9">
+     <h2 class="text-3xl neon-yellow mb-6">🔍 غربال اراتوستن</h2>
+     <div class="grid md:grid-cols-2 gap-6 mb-8">
+      <div class="card card-7">
+       <h3 class="text-xl neon-green mb-4">🔧 تنظیمات</h3><label style="display: block; margin-bottom: 12px;"><span class="text-gray-300 block mb-2">از عدد:</span><input type="number" id="sieve-start" value="2" min="2" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #39ff14; border-radius: 6px; color: #e0e0e0;"></label><label style="display: block; margin-bottom: 12px;"><span class="text-gray-300 block mb-2">تا عدد:</span><input type="number" id="sieve-end" value="100" min="2" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #39ff14; border-radius: 6px; color: #e0e0e0;"></label><button onclick="runSieve()" class="btn btn-7 w-full mb-4">▶️ اجرا</button><button onclick="clearSieveResults()" class="btn back-btn w-full">🔄 پاک کردن</button>
+      </div>
+      <div class="card card-8">
+       <h3 class="text-xl neon-cyan mb-4">📊 اعداد اول</h3>
+       <div id="sieve-results" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 6px; border: 1px solid #39ff14; max-height: 300px; overflow-y: auto;"><p class="text-gray-400 text-center">منتظر اجرا...</p></div>
+      </div>
+     </div>
+     <div id="sieve-grid" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(0, 255, 255, 0.1)); padding: 20px; border-radius: 8px; border: 2px dashed rgba(255, 255, 255, 0.3); display: none;"><div id="sieve-numbers" style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px;"></div></div>
+    </div>
+   </div>
+
+   <!-- ==================== شمارنده اعداد ==================== -->
+   <div id="divisor-page" style="display: none;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-7">
+     <h2 class="text-3xl neon-yellow mb-6">🧮 شمارنده اعداد</h2>
+     <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="card card-9">
+       <h3 class="text-xl neon-pink mb-4">🔧 ورودی</h3><label style="display: block; margin-bottom: 12px;"><span class="text-gray-300 block mb-2">عدد را وارد کنید:</span><input type="number" id="divisor-number" value="24" min="1" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #ff10f0; border-radius: 6px; color: #e0e0e0;"></label><button onclick="calculateDivisors()" class="btn btn-9 w-full mb-4">🔍 تحلیل</button><button onclick="clearDivisorResults()" class="btn back-btn w-full">🔄 پاک کردن</button>
+      </div>
+      <div class="card card-8">
+       <h3 class="text-xl neon-cyan mb-4">📊 دسته‌بندی</h3>
+       <div id="divisor-type" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 6px; border: 1px solid #39ff14; text-align: center; font-size: 20px;"><p class="text-gray-400">منتظر ورودی...</p></div>
+      </div>
+      <div class="card card-7">
+       <h3 class="text-xl neon-green mb-4">🔢 شمارنده‌ها</h3>
+       <div id="divisor-list" style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 6px; border: 1px solid #39ff14; max-height: 200px; overflow-y: auto;"><p class="text-gray-400 text-center">منتظر تحلیل...</p></div>
+      </div>
+     </div>
+     <div id="divisor-chart-container" style="background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(0, 255, 255, 0.1)); padding: 20px; border-radius: 8px; border: 2px dashed rgba(255, 255, 255, 0.3); text-align: center; display: none;"><canvas id="divisorCanvas" style="max-width: 100%;"></canvas></div>
+    </div>
+   </div>
+
+   <!-- ==================== ک.م.م و ب.م.م ==================== -->
+   <div id="gcdlcm-page" style="display: none; max-width: 1200px; margin: 0 auto; padding: 20px;">
+    <button onclick="goToHome()" class="btn back-btn mb-6">← برگشت</button>
+    <div class="card card-8"><h2 class="text-3xl neon-yellow mb-6">🔗 ک.م.م و ب.م.م</h2>
+     <div class="grid md:grid-cols-2 gap-6 mb-6"><input type="number" id="gcdlcm-num1" placeholder="عدد اول" class="p-3 bg-black/50 border border-cyan-500 rounded text-white"><input type="number" id="gcdlcm-num2" placeholder="عدد دوم" class="p-3 bg-black/50 border border-cyan-500 rounded text-white"></div>
+     <button onclick="computeGCDLCM()" class="btn btn-8 w-full mb-4">🧮 محاسبه</button><button onclick="clearGCDLCM()" class="btn back-btn w-full">🔄 پاک کردن</button>
+     <div id="gcdlcm-results" class="mt-6"><p class="text-gray-400 text-center">منتظر محاسبه...</p></div>
+    </div>
+   </div>
+
+   <!-- ==================== بخش درس‌ها ==================== -->
+   <div id="main-content" class="max-w-6xl mx-auto"></div>
+   
+   <!-- انتخاب پایه -->
+   <div id="grade-select" class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6" style="display:none;">
+    <div class="card card-7 text-center" onclick="selectGrade(7)" style="cursor:pointer;"><div class="text-5xl mb-3">🟢</div><h2 class="text-2xl neon-green mb-2">کلاس هفتم</h2><p class="text-sm text-gray-300">33 دانش‌آموز</p></div>
+    <div class="card card-8 text-center" onclick="selectGrade(8)" style="cursor:pointer;"><div class="text-5xl mb-3">🟡</div><h2 class="text-2xl neon-cyan mb-2">کلاس هشتم</h2><p class="text-sm text-gray-300">33 دانش‌آموز</p></div>
+    <div class="card card-9 text-center" onclick="selectGrade(9)" style="cursor:pointer;"><div class="text-5xl mb-3">🔴</div><h2 class="text-2xl neon-pink mb-2">کلاس نهم</h2><p class="text-sm text-gray-300">34 دانش‌آموز</p></div>
+   </div>
+
+   <!-- شبکه فصل‌ها -->
+   <div id="chapters-grid" style="display: none;"></div>
+
+   <!-- جزئیات فصل -->
+   <div id="chapter-detail" style="display: none;">
+    <div class="mb-6" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center;"><button onclick="backToGrades()" class="btn back-btn">← برگشت</button><button onclick="switchGrade()" class="btn" style="border-color: #ffff00; color: #ffff00;">🔄 تعویض پایه</button></div>
+    <div id="detail-content"></div>
+   </div>
+
+   <!-- صفحه پیشرفته (فایل‌های آموزشی و...) -->
+   <div id="advanced-page" style="display: none;">
+    <div class="mb-6" style="display: flex; gap: 10px; flex-wrap: wrap;"><button onclick="backFromAdvanced()" class="btn back-btn">← برگشت</button></div>
+    <div class="card card-7 mb-8">
+     <h2 id="advanced-title" class="text-3xl neon-yellow mb-6"></h2>
+     <div class="top-nav mb-8"><button class="nav-btn active" onclick="switchAdvancedTab('materials')">📚 فایل‌های آموزشی</button><button class="nav-btn" onclick="switchAdvancedTab('exams')">📝 آزمون‌ها</button><button class="nav-btn" onclick="switchAdvancedTab('contact')">📞 ارتباط با ما</button><button class="nav-btn" onclick="switchAdvancedTab('teachers')">👨‍🏫 بخش استادان</button></div>
+     <!-- تب فایل‌های آموزشی -->
+     <div id="tab-materials" class="section-tab active"><h3 class="text-2xl neon-cyan mb-6">📚 فایل‌های آموزشی</h3>
+      <div class="mb-8"><h4 class="text-xl neon-yellow mb-4">🎥 فیلم‌های آموزشی</h4><div class="grid md:grid-cols-5 gap-4 mb-8">
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">🎬</div><p class="text-sm text-gray-300">فیلم ۱</p><input type="file" accept="video/*" style="display: none;" onchange="handleVideoUpload(this, 'video-1')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">🎬</div><p class="text-sm text-gray-300">فیلم ۲</p><input type="file" accept="video/*" style="display: none;" onchange="handleVideoUpload(this, 'video-2')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">🎬</div><p class="text-sm text-gray-300">فیلم ۳</p><input type="file" accept="video/*" style="display: none;" onchange="handleVideoUpload(this, 'video-3')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">🎬</div><p class="text-sm text-gray-300">فیلم ۴</p><input type="file" accept="video/*" style="display: none;" onchange="handleVideoUpload(this, 'video-4')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">🎬</div><p class="text-sm text-gray-300">فیلم ۵</p><input type="file" accept="video/*" style="display: none;" onchange="handleVideoUpload(this, 'video-5')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+      </div></div>
+      <div><h4 class="text-xl neon-yellow mb-4">📄 فایل‌های PDF</h4><div class="grid md:grid-cols-5 gap-4 mb-8">
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">📕</div><p class="text-sm text-gray-300">درس ۱</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'pdf-1')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">📗</div><p class="text-sm text-gray-300">درس ۲</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'pdf-2')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">📙</div><p class="text-sm text-gray-300">درس ۳</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'pdf-3')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">📓</div><p class="text-sm text-gray-300">درس ۴</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'pdf-4')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">📔</div><p class="text-sm text-gray-300">درس ۵</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'pdf-5')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+      </div></div>
+     </div>
+     <!-- تب آزمون‌ها -->
+     <div id="tab-exams" class="section-tab"><h3 class="text-2xl neon-cyan mb-6">📝 آزمون‌های پایان فصلی</h3>
+      <div class="mb-8"><div class="grid md:grid-cols-5 gap-4 mb-8">
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۱</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-1')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۲</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-2')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۳</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-3')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۴</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-4')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۵</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-5')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+      </div><div class="grid md:grid-cols-5 gap-4 mb-8">
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۶</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-6')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۷</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-7')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۸</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-8')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۹</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-9')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+       <div class="pdf-placeholder"><div><div class="text-3xl mb-2">✅</div><p class="text-sm text-gray-300">آزمون ۱۰</p><input type="file" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this, 'exam-10')"><button onclick="this.previousElementSibling.click()" class="mt-2 add-btn teacher-only" style="color: #39ff14; cursor: pointer; background: none; border: none; font-weight: bold;">+ افزودن</button></div></div>
+      </div></div>
+     </div>
+     <!-- تب ارتباط با ما -->
+     <div id="tab-contact" class="section-tab"><h3 class="text-2xl neon-cyan mb-6">📞 ارتباط با ما</h3><div class="grid md:grid-cols-2 gap-6 mb-8"><div class="card card-8"><h4 class="text-lg neon-green mb-4">📧 ایمیل</h4><input type="email" placeholder="ایمیل خود را وارد کنید" style="width: 100%; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #39ff14; border-radius: 6px; color: #e0e0e0; margin-bottom: 10px;"><textarea placeholder="پیام خود را بنویسید" style="width: 100%; height: 120px; padding: 10px; background: rgba(255,255,255,0.1); border: 1px solid #39ff14; border-radius: 6px; color: #e0e0e0;"></textarea><button class="btn btn-7 mt-4 w-full">ارسال پیام</button></div><div class="card card-9"><h4 class="text-lg neon-pink mb-4">📱 راه‌های ارتباطی</h4><p class="text-gray-300 mb-3">📞 شماره تماس: <span class="neon-cyan">۰۲۱-۱۲۳۴۵۶۷۸</span></p><p class="text-gray-300 mb-3">📧 ایمیل: <span class="neon-cyan">info@mathwizard.ir</span></p><p class="text-gray-300 mb-3">💬 تلگرام: <span class="neon-cyan">@MathWizardIR</span></p><p class="text-gray-300">🕐 ساعت فعالیت: ۹ صبح تا ۶ عصر</p></div></div></div>
+     <!-- تب استادان -->
+     <div id="tab-teachers" class="section-tab"><h3 class="text-2xl neon-cyan mb-6">👨‍🏫 بخش استادان</h3><div class="mb-8"><h4 class="text-lg neon-yellow mb-4">🚀 بنیان‌گذاران</h4><div class="grid md:grid-cols-2 gap-6 mb-8"><div class="author-card"><div id="founder-img-1" class="author-img" style="cursor: pointer; position: relative;" onclick="document.getElementById('founder-input-1').click()"><div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; width: 100%;"><div style="font-size: 50px;">🖼️</div><div style="font-size: 12px; margin-top: 5px;" class="admin-only teacher-only">+ افزودن عکس</div></div><input type="file" id="founder-input-1" accept="image/*" style="display: none;" onchange="handleFounderImageUpload(this, 1)"></div><h4 class="text-xl neon-green mb-2">محمد متین بیاتی</h4><p class="text-sm text-gray-300">رتبه: دانش‌آموز</p><p class="text-sm text-gray-300 mb-2">شماره تماس: <span class="neon-cyan">09913743177</span></p><p class="text-sm text-gray-300">ایمیل: <span class="neon-cyan">mohamad.biyati@gmail.com</span></p></div><div class="author-card"><div id="founder-img-2" class="author-img" style="cursor: pointer; position: relative;" onclick="document.getElementById('founder-input-2').click()"><div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; width: 100%;"><div style="font-size: 50px;">🖼️</div><div style="font-size: 12px; margin-top: 5px;" class="admin-only teacher-only">+ افزودن عکس</div></div><input type="file" id="founder-input-2" accept="image/*" style="display: none;" onchange="handleFounderImageUpload(this, 2)"></div><h4 class="text-xl neon-pink mb-2">ارشیا فرامرزی</h4><p class="text-sm text-gray-300">رتبه: دانش‌آموز</p><p class="text-sm text-gray-300 mb-2">شماره تماس: <span class="neon-cyan">۰۹۱۳۷۱۷۷۹۹۴</span></p><p class="text-sm text-gray-300">ایمیل: <span class="neon-cyan">arshia.faramarz@gmail.com</span></p></div></div></div><div id="grade-teachers-container"></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ==================== پخش زنده ==================== -->
+<div id="live-modal" class="live-container">
+  <div class="flex justify-between items-center mb-4"><h3 class="text-xl neon-pink">📺 پخش زنده کلاس</h3><button onclick="closeLiveStream()" class="btn back-btn py-1 px-3">✖ بستن</button></div>
+  <div class="live-video"><video id="live-video" autoplay playsinline muted style="width:100%; border-radius:10px;"></video></div>
+  <div class="grid grid-cols-4 gap-2 mb-3">
+    <button onclick="startScreenShare()" class="btn btn-7 text-sm py-2">🖥️ اشتراک صفحه</button>
+    <button onclick="startCamera()" class="btn btn-8 text-sm py-2">📷 دوربین</button>
+    <button onclick="stopStream()" class="btn back-btn text-sm py-2">⏹️ توقف</button>
+    <button onclick="startRecording()" class="btn btn-9 text-sm py-2">🔴 ضبط</button>
+  </div>
+  <p class="text-xs text-gray-400 text-center">⚠️ برای استفاده از اشتراک صفحه، مرورگر باید دسترسی داشته باشد</p>
+</div>
+
+<!-- ==================== چت پشتیبانی (پشتیبان می‌تواند پاسخ دهد) ==================== -->
+<div class="chat-btn" onclick="toggleChat()">💬</div>
+<div id="chat-window" class="chat-window">
+  <div class="chat-header"><span class="neon-green">پشتیبانی آنلاین</span><button onclick="toggleChat()" class="text-gray-400">✖</button></div>
+  <div id="chat-messages" class="chat-messages"><div class="message message-bot">سلام! چطور می‌توانم به شما کمک کنم؟</div></div>
+  <div class="chat-input-area"><input type="text" id="chat-input" placeholder="پیام خود را بنویسید..." onkeypress="if(event.key==='Enter') sendMessage()"><button onclick="sendMessage()" class="btn btn-7 py-1 px-3">ارسال</button></div>
+</div>
+
+<!-- ==================== ارتباط با معلم ==================== -->
+<div class="teacher-chat-btn" onclick="toggleTeacherChat()">👨‍🏫</div>
+<div id="teacher-chat-window" class="teacher-chat-window">
+  <div class="chat-header"><span class="neon-pink">📝 ارتباط با معلم</span><button onclick="toggleTeacherChat()" class="text-gray-400">✖</button></div>
+  <div id="teacher-chat-content" class="flex-1 p-4 overflow-y-auto" style="height: calc(100% - 120px);"></div>
+  <div class="chat-input-area p-3 border-t border-pink-500">
+    <input type="text" id="teacher-question" placeholder="سوال خود را از معلم بپرسید..." class="w-full p-2 bg-black/50 border border-pink-500 rounded-lg text-white">
+    <button onclick="sendToTeacher()" class="btn btn-9 mt-2 w-full">📤 ارسال سوال</button>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// ==================== بخش 1: متغیرهای سراسری و داده‌های اولیه ====================
+// ============================================================================
+
+// اطلاعات کاربر جاری
+let currentUser = null;
+let isTeacher = false;      // آیا کاربر معلم است؟
+let isSupervisor = false;   // آیا کاربر ناظم است؟
+let isSupporter = false;    // آیا کاربر پشتیبان است؟
+let teacherGrade = null;    // پایه معلم (7,8,9)
+let studentData = null;     // اطلاعات دانش‌آموز
+
+// ==================== لیست دانش‌آموزان (100 نفر با رمز 1500 تا 1600) ====================
+const studentsList = [];
+const namesList = ["علی رضایی", "زهرا کریمی", "محمد حسینی", "سارا احمدی", "رضا محمدی", "فاطمه تقوی", "حسین مرادی", "نرگس صادقی", "امیرعلی کاظمی", "مریم رحمانی", "مهدی عبداللهی", "زینب موسوی", "پارسا حسنی", "نگار جعفری", "علیرضا نوروزی"];
+
+// 33 نفر اول (1500-1532) = کلاس هفتم
+// 33 نفر دوم (1533-1565) = کلاس هشتم
+// 34 نفر آخر (1566-1600) = کلاس نهم
+for (let i = 1500; i <= 1600; i++) {
+  let grade = 7;
+  if (i >= 1533 && i <= 1565) grade = 8;
+  else if (i >= 1566) grade = 9;
+  
+  studentsList.push({
+    password: i,
+    name: namesList[(i - 1500) % namesList.length] + " " + (Math.floor((i-1500)/10)+1),
+    grade: grade,
+    scores: { term1: null, term2: null, final: null },  // نمرات تحصیلی
+    negativePoints: []  // نمرات منفی انضباطی
+  });
+}
+const studentMap = {};
+studentsList.forEach(s => { studentMap[s.password] = s; });
+
+// ==================== لیست معلم‌ها با رمزهای جداگانه ====================
+const teachers = {
+  7: { password: "13611361", name: "استاد مرتضایی", grade: 7 },
+  8: { password: "13621362", name: "استاد اسماعیلی", grade: 8 },
+  9: { password: "13631363", name: "استاد همتی", grade: 9 }
+};
+
+// ==================== داده‌های برنامه (ذخیره در localStorage) ====================
+let questionsList = [];           // سوالات دانش‌آموزان از معلم
+let notificationsList = [];       // اطلاعیه‌های معلم
+let groupMessages = [];           // پیام‌های گروه چت
+let studentPlans = {};            // برنامه شخصی دانش‌آموزان
+let teacherPlans = { 7: "", 8: "", 9: "" };  // برنامه پیشنهادی معلمان
+let appliedMathData = { videoUrl: '', imageUrl: '', description: '' };  // داده‌های ریاضی کاربردی
+
+// ==================== توابع بارگذاری و ذخیره در localStorage ====================
+function loadQuestions() { const saved = localStorage.getItem('teacherQuestions'); if (saved) questionsList = JSON.parse(saved); }
+function saveQuestions() { localStorage.setItem('teacherQuestions', JSON.stringify(questionsList)); }
+function loadNotifications() { const saved = localStorage.getItem('notifications'); if (saved) notificationsList = JSON.parse(saved); }
+function saveNotifications() { localStorage.setItem('notifications', JSON.stringify(notificationsList)); }
+function loadGroupMessages() { const saved = localStorage.getItem('groupMessages'); if (saved) groupMessages = JSON.parse(saved); }
+function saveGroupMessages() { localStorage.setItem('groupMessages', JSON.stringify(groupMessages)); }
+function loadStudentPlans() { const saved = localStorage.getItem('studentPlans'); if (saved) studentPlans = JSON.parse(saved); }
+function saveStudentPlans() { localStorage.setItem('studentPlans', JSON.stringify(studentPlans)); }
+function loadTeacherPlans() { const saved = localStorage.getItem('teacherPlans'); if (saved) teacherPlans = JSON.parse(saved); }
+function saveTeacherPlans() { localStorage.setItem('teacherPlans', JSON.stringify(teacherPlans)); }
+function loadNegativePoints() { const saved = localStorage.getItem('negativePoints'); if (saved) { const negativeData = JSON.parse(saved); studentsList.forEach(s => { if (negativeData[s.password]) s.negativePoints = negativeData[s.password]; else s.negativePoints = []; }); } }
+function saveNegativePoints() { const negativeData = {}; studentsList.forEach(s => { negativeData[s.password] = s.negativePoints; }); localStorage.setItem('negativePoints', JSON.stringify(negativeData)); }
+
+// ============================================================================
+// ==================== بخش 2: سیستم لاگین ====================
+// ============================================================================
+
+function attemptLogin() {
+  const pwd = document.getElementById('login-password').value;
+  
+  // بررسی ناظم
+  if (pwd === "1350") {
+    isSupervisor = true;
+    isTeacher = false;
+    isSupporter = false;
+    currentUser = { type: 'supervisor', name: 'ناظم مدرسه' };
+    setupAfterLogin('👨‍⚖️ ناظم مدرسه', 'ناظم', 'مدیریت کل');
+    return;
+  }
+  
+  // بررسی پشتیبان (فقط دسترسی به چت پشتیبانی)
+  if (pwd === "1244") {
+    isSupporter = true;
+    isTeacher = false;
+    isSupervisor = false;
+    currentUser = { type: 'supporter', name: 'پشتیبان' };
+    setupAfterLogin('🛡️ پشتیبان', 'پشتیبان', '');
+    return;
+  }
+  
+  // بررسی معلم
+  for (let [grade, teacher] of Object.entries(teachers)) {
+    if (pwd === teacher.password) {
+      isTeacher = true;
+      teacherGrade = parseInt(grade);
+      isSupervisor = false;
+      isSupporter = false;
+      currentUser = { type: 'teacher', grade: teacherGrade, name: teacher.name };
+      setupAfterLogin('👨‍🏫 ' + teacher.name, 'معلم', `پایه ${teacherGrade}م`);
+      return;
+    }
+  }
+  
+  // بررسی دانش‌آموز
+  const num = parseInt(pwd);
+  if (num >= 1500 && num <= 1600 && studentMap[num]) {
+    studentData = studentMap[num];
+    isTeacher = false;
+    isSupervisor = false;
+    isSupporter = false;
+    teacherGrade = null;
+    currentUser = { type: 'student', grade: studentData.grade, name: studentData.name, studentId: studentData.password };
+    setupAfterLogin('🧑‍🎓 ' + studentData.name, 'دانش‌آموز', `پایه ${studentData.grade}م`);
+    return;
+  }
+  alert('رمز اشتباه است!');
+}
+
+// تابع کمکی برای راه‌اندازی بعد از لاگین موفق
+function setupAfterLogin(userName, role, className) {
+  document.getElementById('login-panel').style.display = 'none';
+  document.getElementById('main-app').style.display = 'block';
+  document.getElementById('user-name-display').innerHTML = userName;
+  document.getElementById('user-role-display').innerHTML = role;
+  document.getElementById('user-class-display').innerHTML = className;
+  applyPermissions();
+  loadAllData();
+  loadQuestions();
+  loadNotifications();
+  loadGroupMessages();
+  loadStudentPlans();
+  loadTeacherPlans();
+  goToHome();
+}
+
+function logout() {
+  currentUser = null;
+  isTeacher = false;
+  isSupervisor = false;
+  isSupporter = false;
+  teacherGrade = null;
+  studentData = null;
+  document.getElementById('main-app').style.display = 'none';
+  document.getElementById('login-panel').style.display = 'flex';
+  document.getElementById('login-password').value = '';
+  stopStream();
+}
+
+// تنظیم دسترسی‌ها بر اساس نقش کاربر
+function applyPermissions() {
+  const container = document.getElementById('app-container');
+  container.classList.remove('student-view', 'teacher-view', 'supporter-view', 'supervisor-view');
+  
+  if (!isTeacher && !isSupervisor && !isSupporter && studentData) {
+    container.classList.add('student-view');
+  } else if (isTeacher) {
+    container.classList.add('teacher-view');
+  } else if (isSupporter) {
+    container.classList.add('supporter-view');
+  } else if (isSupervisor) {
+    container.classList.add('supervisor-view');
+  }
+}
+
+// ============================================================================
+// ==================== بخش 3: بارگذاری داده‌های اولیه ====================
+// ============================================================================
+
+function loadAllData() {
+  // بارگذاری نمرات دانش‌آموزان
+  const savedScores = localStorage.getItem('studentScores');
+  if (savedScores) {
+    const scores = JSON.parse(savedScores);
+    studentsList.forEach(s => { if (scores[s.password]) s.scores = scores[s.password]; });
+  }
+  // بارگذاری داده‌های ریاضی کاربردی
+  const savedApplied = localStorage.getItem('appliedMathData');
+  if (savedApplied) appliedMathData = JSON.parse(savedApplied);
+  // بارگذاری نمرات منفی
+  loadNegativePoints();
+  refreshAppliedDisplay();
+}
+
+function saveAllScores() {
+  if (!isTeacher && !isSupervisor) return;
+  const scoresToSave = {};
+  studentsList.forEach(s => { scoresToSave[s.password] = s.scores; });
+  localStorage.setItem('studentScores', JSON.stringify(scoresToSave));
+  alert('✅ نمرات ذخیره شد!');
+}
+
+// ============================================================================
+// ==================== بخش 4: ماشین حساب حل معادله ====================
+// ============================================================================
+
+function showEquationSolver() {
+  document.getElementById('equation-solver-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('grade-select').style.display = 'none';
+  document.getElementById('notifications-page').style.display = 'none';
+  document.getElementById('groupchat-page').style.display = 'none';
+  document.getElementById('studyplan-page').style.display = 'none';
+  document.getElementById('discipline-page').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+  document.getElementById('main-content').innerHTML = '';
+}
+
+function solveEquation() {
+  const equation = document.getElementById('equation-input').value.trim();
+  const resultDiv = document.getElementById('equation-result');
+  
+  if (!equation) {
+    resultDiv.innerHTML = '<p class="text-red-400">❌ لطفاً یک معادله وارد کنید.</p>';
+    return;
+  }
+  
+  try {
+    // حذف فاصله‌ها
+    let eq = equation.replace(/\s/g, '');
+    
+    // تشخیص معادله درجه اول (ax + b = c)
+    if (eq.includes('=') && !eq.includes('^')) {
+      const sides = eq.split('=');
+      if (sides.length !== 2) throw new Error('فرمت معادله نامعتبر');
+      
+      let left = sides[0];
+      let right = sides[1];
+      
+      // حل معادله درجه اول
+      let a = 0, b = 0;
+      
+      // تجزیه سمت چپ
+      let terms = left.split(/(?=[+-])/);
+      for (let term of terms) {
+        if (term.includes('x')) {
+          let coeff = term.replace('x', '');
+          if (coeff === '' || coeff === '+') a += 1;
+          else if (coeff === '-') a -= 1;
+          else a += parseFloat(coeff);
+        } else {
+          b += parseFloat(term);
+        }
+      }
+      
+      // سمت راست
+      let c = parseFloat(right);
+      if (isNaN(c)) throw new Error('سمت راست معادله نامعتبر');
+      
+      if (a === 0) {
+        if (b === c) resultDiv.innerHTML = '<p class="text-green-400">✅ معادله به ازای تمام xها برقرار است (تساوی همیشه درست)</p>';
+        else resultDiv.innerHTML = '<p class="text-red-400">❌ معادله جواب ندارد (تساوی نادرست)</p>';
+      } else {
+        const x = (c - b) / a;
+        resultDiv.innerHTML = `<div class="text-green-400">✅ جواب معادله: <span class="text-2xl neon-cyan">x = ${x}</span></div>
+        <div class="text-gray-300 text-sm mt-2">${a}x + ${b} = ${c} &rarr; x = (${c} - ${b}) / ${a}</div>`;
+      }
+    }
+    // معادله درجه دوم (x^2)
+    else if (eq.includes('^2') || eq.includes('x²')) {
+      // تبدیل ^2 به x²
+      eq = eq.replace(/\^2/g, '²');
+      
+      // فرم استاندارد: ax² + bx + c = 0
+      let sides = eq.split('=');
+      let left = sides[0];
+      let right = sides[1] || '0';
+      
+      // انتقال همه به سمت چپ
+      let expr = left;
+      if (right !== '0') {
+        expr = left + '-' + right;
+      }
+      
+      let a = 0, b = 0, c = 0;
+      
+      // تجزیه عبارت
+      let terms = expr.split(/(?=[+-])/);
+      for (let term of terms) {
+        if (term.includes('²') || term.includes('^2')) {
+          let coeff = term.replace(/[x²^2]/g, '');
+          if (coeff === '' || coeff === '+') a += 1;
+          else if (coeff === '-') a -= 1;
+          else a += parseFloat(coeff);
+        } else if (term.includes('x') && !term.includes('²')) {
+          let coeff = term.replace('x', '');
+          if (coeff === '' || coeff === '+') b += 1;
+          else if (coeff === '-') b -= 1;
+          else b += parseFloat(coeff);
+        } else {
+          c += parseFloat(term);
+        }
+      }
+      
+      const delta = b * b - 4 * a * c;
+      
+      if (a === 0) {
+        // fallback to linear
+        if (b === 0) {
+          if (c === 0) resultDiv.innerHTML = '<p class="text-green-400">✅ معادله به ازای تمام xها برقرار است</p>';
+          else resultDiv.innerHTML = '<p class="text-red-400">❌ معادله جواب ندارد</p>';
+        } else {
+          const x = -c / b;
+          resultDiv.innerHTML = `<div class="text-green-400">✅ جواب معادله: <span class="text-2xl neon-cyan">x = ${x}</span></div>`;
+        }
+      } else if (delta < 0) {
+        resultDiv.innerHTML = '<p class="text-yellow-400">⚠️ معادله ریشه حقیقی ندارد (دلتا منفی است)</p>';
+      } else if (delta === 0) {
+        const x = -b / (2 * a);
+        resultDiv.innerHTML = `<div class="text-green-400">✅ ریشه مضاعف: <span class="text-2xl neon-cyan">x = ${x}</span></div>
+        <div class="text-gray-300 text-sm mt-2">Δ = b² - 4ac = ${delta}</div>`;
+      } else {
+        const sqrtDelta = Math.sqrt(delta);
+        const x1 = (-b + sqrtDelta) / (2 * a);
+        const x2 = (-b - sqrtDelta) / (2 * a);
+        resultDiv.innerHTML = `<div class="text-green-400">✅ دو ریشه حقیقی:</div>
+        <div class="grid grid-cols-2 gap-4 mt-2">
+          <div class="text-center p-2 bg-black/50 rounded"><span class="neon-cyan">x₁ = ${x1}</span></div>
+          <div class="text-center p-2 bg-black/50 rounded"><span class="neon-cyan">x₂ = ${x2}</span></div>
+        </div>
+        <div class="text-gray-300 text-sm mt-2">Δ = b² - 4ac = ${delta.toFixed(2)}</div>`;
+      }
+    }
+    else {
+      resultDiv.innerHTML = '<p class="text-yellow-400">⚠️ فرمت معادله پشتیبانی نمی‌شود. از فرمت‌هایی مثل "2x+5=15" یا "x^2-5x+6=0" استفاده کنید.</p>';
+    }
+  } catch(e) {
+    resultDiv.innerHTML = '<p class="text-red-400">❌ خطا در حل معادله. لطفاً فرمت معادله را بررسی کنید.</p>';
+  }
+}
+
+// ============================================================================
+// ==================== بخش 5: اطلاع رسانی ====================
+// ============================================================================
+
+function showNotifications() {
+  document.getElementById('notifications-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('grade-select').style.display = 'none';
+  document.getElementById('groupchat-page').style.display = 'none';
+  document.getElementById('studyplan-page').style.display = 'none';
+  document.getElementById('discipline-page').style.display = 'none';
+  document.getElementById('equation-solver-page').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+  document.getElementById('main-content').innerHTML = '';
+  refreshNotifications();
+}
+
+function refreshNotifications() {
+  const container = document.getElementById('notifications-list');
+  const inputArea = document.getElementById('notification-input-area');
+  const noMsg = document.getElementById('no-notification-msg');
+  
+  // فقط معلم می‌تواند اطلاعیه بفرستد
+  if (isTeacher && inputArea) inputArea.style.display = 'block';
+  else if (inputArea) inputArea.style.display = 'none';
+  
+  const myGrade = teacherGrade || studentData?.grade;
+  const myNotifications = notificationsList.filter(n => n.grade === myGrade);
+  
+  if (myNotifications.length === 0) {
+    if (noMsg) noMsg.style.display = 'block';
+    if (container) container.innerHTML = '';
+    return;
+  }
+  if (noMsg) noMsg.style.display = 'none';
+  
+  let html = '';
+  myNotifications.forEach(notif => {
+    html += `<div class="news-item">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs text-gray-400">📅 ${new Date(notif.date).toLocaleDateString('fa-IR')} - ${new Date(notif.date).toLocaleTimeString('fa-IR')}</span>
+        <span class="text-xs neon-pink">👨‍🏫 معلم</span>
+      </div>
+      <div class="text-white">${notif.message}</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function sendNotification() {
+  if (!isTeacher) return;
+  const msgText = document.getElementById('notification-text').value.trim();
+  if (!msgText) { alert('لطفاً متن اطلاعیه را بنویسید.'); return; }
+  
+  notificationsList.push({
+    id: Date.now(),
+    grade: teacherGrade,
+    message: msgText,
+    sender: 'teacher',
+    date: new Date().toISOString()
+  });
+  saveNotifications();
+  document.getElementById('notification-text').value = '';
+  refreshNotifications();
+  alert('✅ اطلاعیه با موفقیت ارسال شد.');
+}
+
+// ============================================================================
+// ==================== بخش 6: گروه چت دانش‌آموزی ====================
+// ============================================================================
+
+function showGroupChat() {
+  document.getElementById('groupchat-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('grade-select').style.display = 'none';
+  document.getElementById('notifications-page').style.display = 'none';
+  document.getElementById('studyplan-page').style.display = 'none';
+  document.getElementById('discipline-page').style.display = 'none';
+  document.getElementById('equation-solver-page').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+  document.getElementById('main-content').innerHTML = '';
+  refreshGroupChat();
+}
+
+function refreshGroupChat() {
+  const container = document.getElementById('groupchat-messages');
+  if (!container) return;
+  
+  const myGrade = teacherGrade || studentData?.grade;
+  const myMessages = groupMessages.filter(m => m.grade === myGrade);
+  
+  if (myMessages.length === 0) {
+    container.innerHTML = '<div class="text-gray-400 text-center p-4">هنوز پیامی در گروه ارسال نشده است. اولین پیام را شما بفرستید!</div>';
+    return;
+  }
+  
+  let html = '';
+  myMessages.forEach(msg => {
+    const isTeacherMsg = msg.senderType === 'teacher';
+    html += `<div class="group-chat-message">
+      <div class="flex justify-between items-center mb-1">
+        <span class="text-sm ${isTeacherMsg ? 'neon-pink' : 'neon-cyan'} font-bold">${msg.senderName}</span>
+        <span class="text-xs text-gray-400">${new Date(msg.date).toLocaleTimeString('fa-IR')}</span>
+      </div>
+      <div class="text-white">${msg.message}</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendGroupMessage() {
+  if (isSupporter) { alert('پشتیبان نمی‌تواند در گروه چت پیام بفرستد.'); return; }
+  const input = document.getElementById('groupchat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  
+  const senderName = isTeacher ? currentUser.name : (studentData ? studentData.name : currentUser.name);
+  const senderType = isTeacher ? 'teacher' : 'student';
+  const myGrade = teacherGrade || studentData?.grade;
+  
+  groupMessages.push({
+    id: Date.now(),
+    grade: myGrade,
+    senderName: senderName,
+    senderType: senderType,
+    message: msg,
+    date: new Date().toISOString()
+  });
+  saveGroupMessages();
+  input.value = '';
+  refreshGroupChat();
+}
+
+// ============================================================================
+// ==================== بخش 7: برنامه ریزی تحصیلی ====================
+// ============================================================================
+
+function showStudyPlan() {
+  document.getElementById('studyplan-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('grade-select').style.display = 'none';
+  document.getElementById('notifications-page').style.display = 'none';
+  document.getElementById('groupchat-page').style.display = 'none';
+  document.getElementById('discipline-page').style.display = 'none';
+  document.getElementById('equation-solver-page').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+  document.getElementById('main-content').innerHTML = '';
+  refreshStudyPlan();
+}
+
+function refreshStudyPlan() {
+  // برنامه پیشنهادی معلم
+  const teacherPlanSection = document.getElementById('teacher-plan-section');
+  const teacherWritePlan = document.getElementById('teacher-write-plan');
+  
+  if (isTeacher && teacherWritePlan) teacherWritePlan.style.display = 'block';
+  else if (teacherWritePlan) teacherWritePlan.style.display = 'none';
+  
+  if (studentData || isTeacher) {
+    const myGrade = teacherGrade || studentData?.grade;
+    const teacherPlan = teacherPlans[myGrade] || '';
+    if (teacherPlanSection) {
+      if (teacherPlan) {
+        teacherPlanSection.innerHTML = `<div class="teacher-plan-card"><h3 class="text-lg neon-yellow mb-2">📌 برنامه پیشنهادی معلم</h3><p class="text-gray-200">${teacherPlan}</p></div>`;
+      } else {
+        teacherPlanSection.innerHTML = `<div class="teacher-plan-card"><h3 class="text-lg neon-yellow mb-2">📌 برنامه پیشنهادی معلم</h3><p class="text-gray-400">هنوز برنامه پیشنهادی ثبت نشده است.</p></div>`;
+      }
+    }
+  }
+  
+  // برنامه شخصی دانش‌آموز
+  if (studentData) {
+    const myPlans = studentPlans[studentData.password] || [];
+    const listContainer = document.getElementById('student-plan-list');
+    if (listContainer) {
+      if (myPlans.length === 0) {
+        listContainer.innerHTML = '<p class="text-gray-400 text-center py-4">هنوز برنامه‌ای ثبت نکرده‌اید.</p>';
+      } else {
+        let html = '';
+        myPlans.forEach((plan, idx) => {
+          html += `<div class="study-plan-item">
+            <input type="checkbox" class="plan-checkbox" ${plan.done ? 'checked' : ''} onchange="togglePlanDone(${idx})">
+            <div class="flex-1"><span class="neon-cyan">${plan.subject}</span> - ${plan.time}</div>
+            <button onclick="deleteStudyPlan(${idx})" class="btn back-btn text-xs py-1 px-2">🗑️ حذف</button>
+          </div>`;
+        });
+        listContainer.innerHTML = html;
+      }
+    }
+  } else if (isTeacher) {
+    const listContainer = document.getElementById('student-plan-list');
+    if (listContainer) listContainer.innerHTML = '<p class="text-gray-400 text-center py-4">برای مشاهده برنامه شخصی، وارد حساب دانش‌آموزی شوید.</p>';
+  }
+}
+
+function addStudyPlan() {
+  if (!studentData) { alert('لطفاً وارد حساب دانش‌آموزی شوید.'); return; }
+  const subject = document.getElementById('new-plan-subject').value.trim();
+  const time = document.getElementById('new-plan-time').value.trim();
+  if (!subject) { alert('لطفاً نام درس را وارد کنید.'); return; }
+  
+  if (!studentPlans[studentData.password]) studentPlans[studentData.password] = [];
+  studentPlans[studentData.password].push({
+    subject: subject,
+    time: time || 'زمان نامشخص',
+    done: false
+  });
+  saveStudentPlans();
+  document.getElementById('new-plan-subject').value = '';
+  document.getElementById('new-plan-time').value = '';
+  refreshStudyPlan();
+}
+
+function togglePlanDone(index) {
+  if (!studentData) return;
+  if (studentPlans[studentData.password] && studentPlans[studentData.password][index]) {
+    studentPlans[studentData.password][index].done = !studentPlans[studentData.password][index].done;
+    saveStudentPlans();
+    refreshStudyPlan();
+  }
+}
+
+function deleteStudyPlan(index) {
+  if (!studentData) return;
+  if (studentPlans[studentData.password]) {
+    studentPlans[studentData.password].splice(index, 1);
+    saveStudentPlans();
+    refreshStudyPlan();
+  }
+}
+
+function saveTeacherPlan() {
+  if (!isTeacher) return;
+  const planText = document.getElementById('teacher-plan-text').value.trim();
+  teacherPlans[teacherGrade] = planText;
+  saveTeacherPlans();
+  document.getElementById('teacher-plan-text').value = '';
+  alert('✅ برنامه پیشنهادی ذخیره شد.');
+  refreshStudyPlan();
+}
+
+// ============================================================================
+// ==================== بخش 8: ارتباط با معلم (سوال و جواب) ====================
+// ============================================================================
+
+function toggleTeacherChat() {
+  const chat = document.getElementById('teacher-chat-window');
+  if (chat.style.display === 'flex') {
+    chat.style.display = 'none';
+  } else {
+    chat.style.display = 'flex';
+    refreshTeacherChat();
+  }
+}
+
+function refreshTeacherChat() {
+  const container = document.getElementById('teacher-chat-content');
+  if (!container) return;
+  
+  if (isTeacher) {
+    const myQuestions = questionsList.filter(q => q.teacherGrade === teacherGrade);
+    if (myQuestions.length === 0) {
+      container.innerHTML = '<div class="text-gray-400 text-center p-4">هیچ سوالی از شما نشده است.</div>';
+      return;
+    }
+    let html = '';
+    myQuestions.forEach((q, idx) => {
+      html += `<div class="question-item">
+        <div class="text-sm text-gray-400">${q.studentName} (پایه ${q.studentGrade})</div>
+        <div class="text-white mt-1">❓ ${q.question}</div>
+        ${q.answer ? `<div class="text-green-400 mt-2">✅ پاسخ: ${q.answer}</div>` : `
+        <textarea id="answer-${idx}" class="answer-input" rows="2" placeholder="پاسخ خود را بنویسید..."></textarea>
+        <button onclick="sendAnswer(${idx})" class="btn btn-7 text-sm mt-2 w-full">📤 ارسال پاسخ</button>
+        `}
+      </div>`;
+    });
+    container.innerHTML = html;
+  } else if (studentData) {
+    const myQuestions = questionsList.filter(q => q.studentId === studentData?.password);
+    if (myQuestions.length === 0) {
+      container.innerHTML = '<div class="text-gray-400 text-center p-4">شما هنوز سوالی نپرسیده‌اید.</div>';
+    } else {
+      let html = '';
+      myQuestions.forEach(q => {
+        html += `<div class="question-item">
+          <div class="text-white">❓ ${q.question}</div>
+          <div class="text-sm mt-2 text-gray-400">📅 ${new Date(q.date).toLocaleDateString('fa-IR')}</div>
+          ${q.answer ? `<div class="text-green-400 mt-2">✅ پاسخ معلم: ${q.answer}</div>` : `<div class="text-yellow-400 mt-2">⏳ در انتظار پاسخ معلم...</div>`}
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+  } else if (isSupervisor) {
+    const allQuestions = questionsList;
+    if (allQuestions.length === 0) {
+      container.innerHTML = '<div class="text-gray-400 text-center p-4">هیچ سوالی ثبت نشده است.</div>';
+    } else {
+      let html = '';
+      allQuestions.forEach(q => {
+        html += `<div class="question-item">
+          <div class="text-sm text-gray-400">${q.studentName} (پایه ${q.studentGrade}) برای معلم پایه ${q.teacherGrade}</div>
+          <div class="text-white mt-1">❓ ${q.question}</div>
+          ${q.answer ? `<div class="text-green-400 mt-2">✅ پاسخ: ${q.answer}</div>` : `<div class="text-yellow-400 mt-2">⏳ بدون پاسخ</div>`}
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+  } else if (isSupporter) {
+    container.innerHTML = '<div class="text-gray-400 text-center p-4">پشتیبان فقط می‌تواند به چت پشتیبانی پاسخ دهد.</div>';
+  }
+}
+
+function sendToTeacher() {
+  if (isTeacher) { alert('شما معلم هستید! برای ارسال سوال از حساب دانش‌آموزی وارد شوید.'); return; }
+  if (isSupervisor) { alert('ناظم نمی‌تواند سوال بفرستد.'); return; }
+  if (isSupporter) { alert('پشتیبان نمی‌تواند سوال بفرستد.'); return; }
+  if (!studentData) { alert('لطفاً وارد حساب دانش‌آموزی شوید.'); return; }
+  
+  const questionInput = document.getElementById('teacher-question');
+  const question = questionInput.value.trim();
+  if (!question) { alert('لطفاً سوال خود را بنویسید.'); return; }
+  
+  questionsList.push({
+    id: Date.now(),
+    studentId: studentData.password,
+    studentName: studentData.name,
+    studentGrade: studentData.grade,
+    teacherGrade: studentData.grade,
+    question: question,
+    answer: null,
+    date: new Date().toISOString()
+  });
+  saveQuestions();
+  questionInput.value = '';
+  refreshTeacherChat();
+  alert('✅ سوال شما با موفقیت برای معلم ارسال شد.');
+}
+
+function sendAnswer(questionIndex) {
+  if (!isTeacher) return;
+  const myQuestions = questionsList.filter(q => q.teacherGrade === teacherGrade);
+  const realIndex = questionsList.findIndex(q => q.id === myQuestions[questionIndex].id);
+  if (realIndex === -1) return;
+  
+  const answerTextarea = document.getElementById(`answer-${questionIndex}`);
+  const answer = answerTextarea.value.trim();
+  if (!answer) { alert('لطفاً پاسخ را بنویسید.'); return; }
+  
+  questionsList[realIndex].answer = answer;
+  saveQuestions();
+  refreshTeacherChat();
+  alert('✅ پاسخ شما با موفقیت ارسال شد.');
+}
+
+// ============================================================================
+// ==================== بخش 9: ناظم (نمره منفی) ====================
+// ============================================================================
+
+function showDiscipline() {
+  document.getElementById('discipline-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('grade-select').style.display = 'none';
+  document.getElementById('notifications-page').style.display = 'none';
+  document.getElementById('groupchat-page').style.display = 'none';
+  document.getElementById('studyplan-page').style.display = 'none';
+  document.getElementById('equation-solver-page').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+  document.getElementById('main-content').innerHTML = '';
+  refreshDiscipline();
+}
+
+function refreshDiscipline() {
+  const container = document.getElementById('discipline-students-list');
+  if (!container) return;
+  
+  if (isSupervisor) {
+    let html = '<div class="overflow-x-auto"><table class="w-full"><thead><tr><th>ردیف</th><th>نام دانش‌آموز</th><th>پایه</th><th>نمرات منفی</th><th>افزودن نمره منفی</th></tr></thead><tbody>';
+    studentsList.forEach((student, idx) => {
+      const negativeText = student.negativePoints.map(p => `${p.reason} (${p.points} امتیاز)`).join('<br>') || 'بدون نمره منفی';
+      html += `<tr>
+        <td>${idx+1}</td>
+        <td>${student.name}</td>
+        <td>پایه ${student.grade}</td>
+        <td class="text-right">${negativeText}</td>
+        <td>
+          <input type="text" id="reason-${student.password}" class="w-full p-1 bg-black/50 border border-red-500 rounded text-sm" placeholder="دلیل...">
+          <input type="number" id="points-${student.password}" class="w-20 p-1 bg-black/50 border border-red-500 rounded text-sm mt-1" placeholder="امتیاز">
+          <button onclick="addNegativePoint(${student.password})" class="btn back-btn text-xs mt-1 py-1">➖ افزودن</button>
+         </td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+    container.innerHTML = html;
+  } else if (studentData) {
+    const negativePoints = studentData.negativePoints || [];
+    if (negativePoints.length === 0) {
+      container.innerHTML = '<div class="text-green-400 text-center p-4">✅ شما هیچ نمره منفی ندارید.</div>';
+    } else {
+      let html = '<div class="card card-9"><h3 class="text-xl neon-pink mb-4">⚠️ ثبت تخلفات</h3>';
+      negativePoints.forEach(p => {
+        html += `<div class="border-b border-gray-600 py-2">
+          <div class="flex justify-between"><span class="neon-pink">${p.points} امتیاز منفی</span><span class="text-xs text-gray-400">${new Date(p.date).toLocaleDateString('fa-IR')}</span></div>
+          <div class="text-sm text-gray-300">دلیل: ${p.reason}</div>
+        </div>`;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+  } else {
+    container.innerHTML = '<p class="text-gray-400 text-center py-4">این بخش فقط برای ناظم و دانش‌آموزان قابل مشاهده است.</p>';
+  }
+}
+
+function addNegativePoint(studentPassword) {
+  if (!isSupervisor) return;
+  const reason = document.getElementById(`reason-${studentPassword}`).value.trim();
+  const points = parseInt(document.getElementById(`points-${studentPassword}`).value);
+  if (!reason) { alert('لطفاً دلیل را وارد کنید.'); return; }
+  if (isNaN(points) || points <= 0) { alert('لطفاً امتیاز منفی معتبر وارد کنید.'); return; }
+  
+  const student = studentsList.find(s => s.password === studentPassword);
+  if (student) {
+    student.negativePoints.push({
+      reason: reason,
+      points: points,
+      date: new Date().toISOString()
+    });
+    saveNegativePoints();
+    alert(`✅ نمره منفی ${points} امتیازی برای ${student.name} ثبت شد.`);
+    document.getElementById(`reason-${student.password}`).value = '';
+    document.getElementById(`points-${student.password}`).value = '';
+    refreshDiscipline();
+  }
+}
+
+// ============================================================================
+// ==================== بخش 10: ریاضی کاربردی (با لینک ویدیو) ====================
+// ============================================================================
+
+function saveAppliedMath() {
+  if (!isTeacher && !isSupervisor) return;
+  const desc = document.getElementById('applied-description')?.value || '';
+  appliedMathData.description = desc;
+  localStorage.setItem('appliedMathData', JSON.stringify(appliedMathData));
+  refreshAppliedDisplay();
+  alert('💾 ذخیره شد!');
+}
+
+function saveVideoUrl() {
+  if (!isTeacher && !isSupervisor) return;
+  const url = document.getElementById('video-url-input').value.trim();
+  if (url) {
+    appliedMathData.videoUrl = url;
+    localStorage.setItem('appliedMathData', JSON.stringify(appliedMathData));
+    refreshAppliedDisplay();
+    alert('✅ لینک ویدیو ذخیره شد.');
+    document.getElementById('video-url-input').value = '';
+  } else {
+    alert('لطفاً لینک ویدیو را وارد کنید.');
+  }
+}
+
+function saveImageUrl() {
+  if (!isTeacher && !isSupervisor) return;
+  const url = document.getElementById('image-url-input').value.trim();
+  if (url) {
+    appliedMathData.imageUrl = url;
+    localStorage.setItem('appliedMathData', JSON.stringify(appliedMathData));
+    refreshAppliedDisplay();
+    alert('✅ لینک تصویر ذخیره شد.');
+    document.getElementById('image-url-input').value = '';
+  } else {
+    alert('لطفاً لینک تصویر را وارد کنید.');
+  }
+}
+
+function refreshAppliedDisplay() {
+  const videoDiv = document.getElementById('applied-video-content');
+  const imageDiv = document.getElementById('applied-image-content');
+  const descDiv = document.getElementById('applied-description-display');
+  
+  if (appliedMathData.videoUrl && appliedMathData.videoUrl !== '') {
+    // پشتیبانی از لینک YouTube
+    let videoHtml = '';
+    if (appliedMathData.videoUrl.includes('youtube.com/watch?v=') || appliedMathData.videoUrl.includes('youtu.be/')) {
+      let videoId = appliedMathData.videoUrl.split('v=')[1]?.split('&')[0] || appliedMathData.videoUrl.split('/').pop();
+      videoHtml = `<iframe width="100%" height="250" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen class="rounded-lg"></iframe>`;
+    } else {
+      videoHtml = `<video src="${appliedMathData.videoUrl}" controls style="width:100%; border-radius:8px;"></video>`;
+    }
+    videoDiv.innerHTML = videoHtml;
+  } else {
+    videoDiv.innerHTML = '<div class="text-4xl mb-2">📹</div><p class="text-gray-300">فیلمی ثبت نشده است</p>';
+  }
+  
+  if (appliedMathData.imageUrl && appliedMathData.imageUrl !== '') {
+    imageDiv.innerHTML = `<img src="${appliedMathData.imageUrl}" style="width:100%; border-radius:8px;" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=text-4xl mb-2>🖼️</div><p class=text-red-400>خطا در بارگذاری تصویر</p>'">`;
+  } else {
+    imageDiv.innerHTML = '<div class="text-4xl mb-2">🖼️</div><p class="text-gray-300">تصویری ثبت نشده است</p>';
+  }
+  
+  descDiv.textContent = appliedMathData.description || 'توضیحاتی ثبت نشده است';
+  if (document.getElementById('applied-description')) {
+    document.getElementById('applied-description').value = appliedMathData.description || '';
+  }
+}
+
+// ============================================================================
+// ==================== بخش 11: ناوبری اصلی و توابع کمکی ====================
+// ============================================================================
+
+function goToHome() {
+  document.getElementById('home-page').style.display = 'grid';
+  document.getElementById('grade-select').style.display = 'none';
+  document.getElementById('chapters-grid').style.display = 'none';
+  document.getElementById('chapter-detail').style.display = 'none';
+  document.getElementById('advanced-page').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+  document.getElementById('notifications-page').style.display = 'none';
+  document.getElementById('groupchat-page').style.display = 'none';
+  document.getElementById('studyplan-page').style.display = 'none';
+  document.getElementById('discipline-page').style.display = 'none';
+  document.getElementById('equation-solver-page').style.display = 'none';
+  document.getElementById('main-content').innerHTML = '';
+}
+
+function goToGrades() {
+  if (isSupporter) { alert('پشتیبان به بخش درس‌ها دسترسی ندارد.'); return; }
+  document.getElementById('grade-select').style.display = 'grid';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+  document.getElementById('notifications-page').style.display = 'none';
+  document.getElementById('groupchat-page').style.display = 'none';
+  document.getElementById('studyplan-page').style.display = 'none';
+  document.getElementById('discipline-page').style.display = 'none';
+  document.getElementById('equation-solver-page').style.display = 'none';
+}
+
+function showAppliedMath() {
+  document.getElementById('applied-math-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('grade-select').style.display = 'none';
+  refreshAppliedDisplay();
+}
+
+function showPrimeTools() { goToPrimeGenerator(); }
+function goToPrimeGenerator() {
+  document.getElementById('prime-generator-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+}
+function goToSieve() {
+  document.getElementById('sieve-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+}
+function goToDivisor() {
+  document.getElementById('divisor-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('gcdlcm-page').style.display = 'none';
+}
+function goToGCDLCM() {
+  document.getElementById('gcdlcm-page').style.display = 'block';
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('grade-select').style.display = 'none';
+  document.getElementById('applied-math-page').style.display = 'none';
+  document.getElementById('prime-generator-page').style.display = 'none';
+  document.getElementById('sieve-page').style.display = 'none';
+  document.getElementById('divisor-page').style.display = 'none';
+}
+
+// ============================================================================
+// ==================== بخش 12: توابع درس‌ها و curriculum ====================
+// ============================================================================
+
+let score = 0;
+let currentGrade = null;
+let currentChapter = null;
+let chapterProgress = {};
+let primeResults = [];
+let sieveResults = [];
+
+const curriculum = {
+  7: { name: 'کلاس هفتم', color: '7', chapters: [
+    { id: 1, name: 'راهبردهای حل مسئله', emoji: '🧩', topics: ['الگوها و تسلسل‌ها', 'استفاده از نمودار و جدول', 'حدس و آزمایش', 'کار برعکس', 'ترسیم مسئله'], advanced: 'تیزهوشان: مسائل چندمرحله‌ای و استعدادهای ترکیبی' },
+    { id: 2, name: 'عددهای صحیح', emoji: '🔢', topics: ['عددهای مثبت و منفی', 'جمع و تفریق', 'ضرب و تقسیم', 'ترتیب عملیات', 'محور اعداد'], advanced: 'تیزهوشان: ویژگی‌های اعداد صحیح و عبارت‌های جبری' },
+    { id: 3, name: 'جبر و معادله', emoji: '📍', topics: ['عبارات جبری', 'معادلات درجه اول', 'نامساوی‌ها', 'کاربرد معادله', 'دستگاه معادلات'], advanced: 'تیزهوشان: معادلات با قدرمطلق و نامساوی‌های پیچیده' },
+    { id: 4, name: 'اعداد گویا', emoji: '🍕', topics: ['کسرها و اعشار', 'جمع و تفریق کسرها', 'ضرب و تقسیم', 'تبدیل بین فرمت‌ها', 'درصد'], advanced: 'تیزهوشان: اعداد تکراری و کسرهای مسلسل' },
+    { id: 5, name: 'شمارش', emoji: '📊', topics: ['اصول شمارش', 'جایگزینی', 'ترکیب', 'نمودار درختی', 'اصل جمع'], advanced: 'تیزهوشان: مسائل شمارش پیچیده و اصل لانه کبوتر' },
+    { id: 6, name: 'سطح و حجم', emoji: '📦', topics: ['مساحت اشکال', 'محیط', 'مثلث و ذوزنقه', 'حجم منشورها', 'سطح منشورها'], advanced: 'تیزهوشان: فرمول‌های سطح منحنی و حجم اجسام کروی' },
+    { id: 7, name: 'توان و جذر', emoji: '⚡', topics: ['توان مثبت و منفی', 'قوانین توان', 'ریشه دوم و سوم', 'رادیکال‌ها', 'ساده‌سازی'], advanced: 'تیزهوشان: توان‌های کسری و اعداد گنگ' },
+    { id: 8, name: 'بردار و مختصات', emoji: '🎯', topics: ['دستگاه مختصات', 'نقاط و فاصله', 'انتقال و تقارن', 'بردارها', 'عملیات روی بردارها'], advanced: 'تیزهوشان: تبدیل‌های هندسی و ترکیب‌های خطی' },
+    { id: 9, name: 'آمار و احتمال', emoji: '📈', topics: ['داده‌ها و نمودارها', 'میانگین', 'انحراف معیار', 'احتمالات ساده', 'قانون احتمالات'], advanced: 'تیزهوشان: توزیع‌های احتمالی و احتمال شرطی' }
+  ]},
+  8: { name: 'کلاس هشتم', color: '8', chapters: [
+    { id: 1, name: 'عددهای صحیح و گویا', emoji: '🔢', topics: ['خصوصیات عددها', 'عددهای گویا', 'مقایسه اعداد', 'عملیات', 'اعدادی'], advanced: 'تیزهوشان: بسط اعشاری و چگالی' },
+    { id: 2, name: 'عددهای اول', emoji: '✨', topics: ['تعریف اعداد اول', 'غربال', 'تجزیه', 'ب.م.م', 'ک.م.م'], advanced: 'تیزهوشان: فرضیه گولدباخ' },
+    { id: 3, name: 'چندضلعی‌ها', emoji: '🔷', topics: ['زوایای چندضلعی', 'مساحت', 'تقسیم‌بندی', 'متوازی‌الاضلاع', 'ذوزنقه'], advanced: 'تیزهوشان: چندضلعی‌های ستاره‌ای' },
+    { id: 4, name: 'جبر و معادله', emoji: '📍', topics: ['عبارات جبری', 'معادلات درجه دوم', 'پارابولا', 'دستگاه', 'حل'], advanced: 'تیزهوشان: معادلات درجه سوم' },
+    { id: 5, name: 'بردار', emoji: '🎯', topics: ['بردارهای دو‌بعدی', 'جمع و تفریق', 'حاصل‌ضرب', 'زاویه', 'تبدیل‌ها'], advanced: 'تیزهوشان: فضای برداری' },
+    { id: 6, name: 'مثلث', emoji: '△', topics: ['تطابق', 'تشابه', 'فیثاغورس', 'مثلثات', 'ارتفاع'], advanced: 'تیزهوشان: قضایای پیشرفته' },
+    { id: 7, name: 'توان و جذر', emoji: '⚡', topics: ['نماد علمی', 'توان‌های منفی', 'ریشه‌ها', 'اعداد گنگ', 'عملیات'], advanced: 'تیزهوشان: لگاریتم' },
+    { id: 8, name: 'آمار و احتمال', emoji: '📊', topics: ['داده‌ها', 'نمودارها', 'احتمال', 'بیز', 'نمونه'], advanced: 'تیزهوشان: توزیع دوجمله‌ای' },
+    { id: 9, name: 'دایره', emoji: '⭕', topics: ['محیط و مساحت', 'زوایا', 'نسبت', 'مماس‌ها', 'قطاع'], advanced: 'تیزهوشان: هندسه دایره‌ای' }
+  ]},
+  9: { name: 'کلاس نهم', color: '9', chapters: [
+    { id: 1, name: 'مجموعه‌ها', emoji: '📦', topics: ['تعریف', 'عملیات', 'ون', 'عددی', 'قوانین'], advanced: 'تیزهوشان: نظریه مجموعه' },
+    { id: 2, name: 'عددهای حقیقی', emoji: '🔢', topics: ['خط', 'قدرمطلق', 'نامساوی', 'خصوصیات', 'عملیات'], advanced: 'تیزهوشان: کمال' },
+    { id: 3, name: 'استدلال', emoji: '📐', topics: ['منطق', 'استدلال', 'اثبات', 'قضایا', 'برهان'], advanced: 'تیزهوشان: اثبات‌های پیچیده' },
+    { id: 4, name: 'توان و ریشه', emoji: '⚡', topics: ['توان‌های کسری', 'عملیات', 'ریشه‌ها', 'رادیکال‌ها', 'عقلانی'], advanced: 'تیزهوشان: توان‌های مختلط' },
+    { id: 5, name: 'عبارات جبری', emoji: '📊', topics: ['کثیرجمله‌ها', 'تجزیه', 'عبارات گویا', 'ساده', 'معادلات'], advanced: 'تیزهوشان: قضیه باقی' },
+    { id: 6, name: 'خط و معادله', emoji: '📈', topics: ['شیب', 'معادله', 'موازی', 'سیستم', 'برنامه'], advanced: 'تیزهوشان: بهینه‌سازی' },
+    { id: 7, name: 'عبارات گویا', emoji: '📊', topics: ['کسرهای جبری', 'عملیات', 'معادلات', 'نامساوی', 'تغییرات'], advanced: 'تیزهوشان: توابع گویا' },
+    { id: 8, name: 'حجم و مساحت', emoji: '📦', topics: ['منشورها', 'کره', 'استوانه', 'مخروط', 'ترکیبی'], advanced: 'تیزهوشان: بهینه‌سازی حجم' }
+  ]}
+};
+
+function selectGrade(grade) {
+  if (isTeacher && teacherGrade !== grade) { alert(`شما فقط به درس‌های پایه ${teacherGrade}م دسترسی دارید!`); return; }
+  if (!isTeacher && !isSupervisor && !isSupporter && studentData && studentData.grade !== grade) { alert(`شما فقط به درس‌های پایه ${studentData.grade}م دسترسی دارید!`); return; }
+  if (isSupporter) { alert('پشتیبان به بخش درس‌ها دسترسی ندارد.'); return; }
+  
+  currentGrade = grade;
+  chapterProgress = {};
+  curriculum[grade].chapters.forEach(ch => chapterProgress[ch.id] = 0);
+  showChapters();
+}
+
+function showChapters() {
+  document.getElementById('grade-select').style.display = 'none';
+  const grid = document.getElementById('chapters-grid');
+  grid.style.display = 'block';
+
+  const chapters = curriculum[currentGrade].chapters;
+  const color = curriculum[currentGrade].color;
+
+  let html = '<h2 class="text-2xl neon-cyan mb-6">' + curriculum[currentGrade].name + '</h2>';
+  html += '<div class="grid md:grid-cols-3 gap-6">';
+
+  chapters.forEach(function(ch) {
+    html += '<div class="card card-' + color + '" onclick="showChapterDetail(' + ch.id + ')" style="cursor: pointer;">';
+    html += '<div class="text-4xl mb-3">' + ch.emoji + '</div>';
+    html += '<h3 class="text-lg font-bold mb-2 chapter-title">' + ch.name + '</h3>';
+    html += '<div class="mb-3"><div class="flex justify-between mb-1"><span class="text-xs text-gray-300">پیشرفت</span><span class="text-xs text-gray-300">' + (chapterProgress[ch.id] || 0) + '%</span></div>';
+    html += '<div class="bg-black/50 h-2 rounded overflow-hidden"><div class="progress-bar" style="width: ' + (chapterProgress[ch.id] || 0) + '%"></div></div></div></div>';
+  });
+  html += '</div>';
+  grid.innerHTML = html;
+}
+
+function showChapterDetail(chapterId) {
+  currentChapter = chapterId;
+  const chapter = curriculum[currentGrade].chapters.find(function(c) { return c.id === chapterId; });
+  const color = curriculum[currentGrade].color;
+
+  let html = '<div class="card card-' + color + '">';
+  html += '<h2 class="text-3xl mb-6 chapter-title">' + chapter.emoji + ' ' + chapter.name + '</h2>';
+  html += '<h3 class="text-xl font-bold mb-4 neon-cyan">📚 مباحث اصلی:</h3><div class="grid md:grid-cols-2 gap-4 mb-6">';
+  chapter.topics.forEach(function(topic) { html += '<div class="p-3 bg-black/50 rounded border border-gray-600"><span class="neon-green">✓</span> ' + topic + '</div>'; });
+  html += '</div><div class="p-4 bg-yellow-900/30 border border-yellow-400/50 rounded-lg mb-6" style="cursor: pointer;" onclick="goToAdvancedPage()">';
+  html += '<h4 class="neon-yellow text-lg mb-3">🌟 نکات تکمیلی تیزهوشان:</h4><p class="text-gray-200">' + chapter.advanced + '</p>';
+  html += '<p class="text-xs text-yellow-300 mt-3">👆 برای دیدن فایل‌ها و آزمون‌ها بر روی این قسمت کلیک کنید</p></div>';
+  html += '<div class="grid grid-cols-3 gap-3 mb-6">';
+  for (let i = 1; i <= 10; i++) {
+    const watched = (chapterProgress[chapterId] / 10) >= i;
+    html += '<button onclick="watchLesson(' + chapterId + ', ' + i + ')" class="btn btn-' + color + '" style="opacity: ' + (watched ? 1 : 0.6) + '">' + (watched ? '✓' : '📹') + ' ' + i + '</button>';
+  }
+  html += '</div></div>';
+  document.getElementById('detail-content').innerHTML = html;
+  document.getElementById('chapters-grid').style.display = 'none';
+  document.getElementById('chapter-detail').style.display = 'block';
+}
+
+function watchLesson(chapterId, num) {
+  chapterProgress[chapterId] = num * 10;
+  score += 5;
+  document.getElementById('score').textContent = score;
+  showChapterDetail(chapterId);
+}
+
+function goToAdvancedPage() {
+  const chapter = curriculum[currentGrade].chapters.find(c => c.id === currentChapter);
+  document.getElementById('advanced-title').textContent = chapter.emoji + ' ' + chapter.name;
+  document.getElementById('chapter-detail').style.display = 'none';
+  document.getElementById('advanced-page').style.display = 'block';
+  switchAdvancedTab('materials');
+}
+
+function switchAdvancedTab(tab) {
+  document.querySelectorAll('.section-tab').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (event && event.target) event.target.classList.add('active');
+  if (tab === 'teachers') loadTeachersForGrade();
+}
+
+function loadTeachersForGrade() {
+  const gradeTeachers = {
+    7: [{ name: 'استاد مرتضایی', rank: 'استاد پایه هفتم', phone: '۰۹۱۲-۱۱۱۱۱۱۱', email: 'mortazavi@gmail.com' }],
+    8: [{ name: 'استاد اسماعیلی', rank: 'استاد پایه هشتم', phone: '۰۹۱۲-۲۲۲۲۲۲۲', email: 'esmaili@gmail.com' }, { name: 'استاد جوانبختیان', rank: 'استاد پایه هشتم', phone: '۰۹۱۲-۳۳۳۳۳۳۳', email: 'javanbakhtian@gmail.com' }],
+    9: [{ name: 'استاد همتی', rank: 'استاد پایه نهم', phone: '۰۹۱۲-۴۴۴۴۴۴۴', email: 'hamati@gmail.com' }]
+  };
+  const container = document.getElementById('grade-teachers-container');
+  const teachers = gradeTeachers[currentGrade] || [];
+  let html = '<h4 class="text-lg neon-yellow mb-4">📚 استادان ' + curriculum[currentGrade].name + '</h4><div class="grid md:grid-cols-' + teachers.length + ' gap-6">';
+  teachers.forEach((teacher, index) => { html += '<div class="author-card"><div class="author-img">👨‍🏫</div><h4 class="text-xl neon-green mb-2">' + teacher.name + '</h4><p class="text-sm text-gray-300 mb-2">رتبه: ' + teacher.rank + '</p><p class="text-sm text-gray-300 mb-2">شماره تماس: <span class="neon-cyan">' + teacher.phone + '</span></p><p class="text-sm text-gray-300">ایمیل: <span class="neon-cyan">' + teacher.email + '</span></p></div>'; });
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function backFromAdvanced() { document.getElementById('advanced-page').style.display = 'none'; document.getElementById('chapter-detail').style.display = 'block'; }
+function backToGrades() { document.getElementById('chapter-detail').style.display = 'none'; document.getElementById('chapters-grid').style.display = 'block'; showChapters(); }
+function switchGrade() { document.getElementById('chapter-detail').style.display = 'none'; document.getElementById('chapters-grid').style.display = 'none'; document.getElementById('grade-select').style.display = 'grid'; }
+function handlePDFUpload(input, id) { if (input.files && input.files[0]) alert('✅ فایل ' + input.files[0].name + ' با موفقیت آپلود شد!'); }
+function handleVideoUpload(input, id) { if (input.files && input.files[0]) alert('✅ فیلم ' + input.files[0].name + ' با موفقیت آپلود شد!'); }
+function handleFounderImageUpload(input, founder) { if (input.files && input.files[0]) { const reader = new FileReader(); reader.onload = function(e) { const img = document.createElement('img'); img.src = e.target.result; img.style.width = '100%'; img.style.height = '100%'; img.style.objectFit = 'cover'; const container = document.getElementById('founder-img-' + founder); container.innerHTML = ''; container.appendChild(img); }; reader.readAsDataURL(input.files[0]); } }
+
+// ============================================================================
+// ==================== بخش 13: ابزارهای ریاضی (اعداد اول، غربال، شمارنده) ====================
+// ============================================================================
+
+function isPrime(num) { if (num <= 1) return false; if (num <= 3) return true; if (num % 2 === 0 || num % 3 === 0) return false; for (let i = 5; i * i <= num; i += 6) if (num % i === 0 || num % (i + 2) === 0) return false; return true; }
+function generatePrimes() { const digits = parseInt(document.getElementById('prime-digits').value); primeResults = []; let n = 0, c = 0, y = 1; while (c < digits) { const x = n * n + n + 41; if (x / y > 1) { y *= 10; c++; } if (isPrime(x)) primeResults.push(x); n++; } displayPrimeResults(); }
+function displayPrimeResults() { const container = document.getElementById('prime-results'); if (primeResults.length === 0) { container.innerHTML = '<p class="text-gray-400 text-center">هیچ عدد اول یافت نشد</p>'; return; } let html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px;">'; primeResults.forEach(num => { html += '<div style="background: linear-gradient(135deg, #39ff14, #00ffff); padding: 10px; border-radius: 6px; text-align: center; color: #000; font-weight: bold; box-shadow: 0 0 10px #39ff14;">' + num + '</div>'; }); html += '</div><p class="text-green-400 mt-4 text-center">✨ تعداد اعداد اول: ' + primeResults.length + '</p>'; container.innerHTML = html; }
+function clearPrimeResults() { primeResults = []; document.getElementById('prime-results').innerHTML = '<p class="text-gray-400 text-center">منتظر جستجو...</p>'; }
+function runSieve() { const start = parseInt(document.getElementById('sieve-start').value); const end = parseInt(document.getElementById('sieve-end').value); if (start < 2) { alert('عدد شروع باید حداقل 2 باشد!'); return; } sieveResults = []; const sieve = Array(end - start + 1).fill(true); for (let i = 2; i * i <= end; i++) { for (let j = Math.max(i * i, Math.ceil(start / i) * i); j <= end; j += i) { sieve[j - start] = false; } } for (let i = 0; i < sieve.length; i++) { if (sieve[i] && start + i >= 2) sieveResults.push(start + i); } displaySieveResults(); displaySieveGrid(start, end, sieve); }
+function displaySieveResults() { const container = document.getElementById('sieve-results'); if (sieveResults.length === 0) { container.innerHTML = '<p class="text-gray-400 text-center">هیچ عدد اول یافت نشد</p>'; return; } let html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 6px;">'; sieveResults.forEach(num => { html += '<div style="background: linear-gradient(135deg, #00ffff, #ff10f0); padding: 8px; border-radius: 6px; text-align: center; color: #000; font-weight: bold; font-size: 12px; box-shadow: 0 0 8px #00ffff;">' + num + '</div>'; }); html += '</div><p class="text-cyan-400 mt-4 text-center">🔍 تعداد اعداد اول: ' + sieveResults.length + '</p>'; container.innerHTML = html; }
+function displaySieveGrid(start, end, sieve) { const container = document.getElementById('sieve-numbers'); container.innerHTML = ''; for (let i = start; i <= end; i++) { const isPrimeNum = sieve[i - start]; const div = document.createElement('div'); div.textContent = i; div.style.padding = '10px'; div.style.textAlign = 'center'; div.style.borderRadius = '6px'; div.style.fontWeight = 'bold'; div.style.fontSize = '14px'; div.style.textDecoration = isPrimeNum ? 'none' : 'line-through'; div.style.color = isPrimeNum ? '#fff' : '#999'; div.style.background = isPrimeNum ? 'linear-gradient(135deg, #39ff14, #00ffff)' : 'rgba(100, 100, 100, 0.3)'; div.style.boxShadow = isPrimeNum ? '0 0 10px #39ff14' : 'none'; container.appendChild(div); } document.getElementById('sieve-grid').style.display = 'block'; }
+function clearSieveResults() { sieveResults = []; document.getElementById('sieve-results').innerHTML = '<p class="text-gray-400 text-center">منتظر اجرا...</p>'; document.getElementById('sieve-grid').style.display = 'none'; }
+function calculateDivisors() { const num = parseInt(document.getElementById('divisor-number').value); if (num < 1) { alert('عدد باید مثبت باشد!'); return; } const divisors = []; for (let i = 1; i <= num; i++) if (num % i === 0) divisors.push(i); const isPrimeNum = divisors.length === 2; displayDivisors(divisors); displayDivisorType(num, isPrimeNum); displayDivisorChart(num, divisors); }
+function displayDivisors(divisors) { const container = document.getElementById('divisor-list'); let html = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px;">'; divisors.forEach(div => { html += '<div style="background: linear-gradient(135deg, #39ff14, #00ffff); padding: 10px; border-radius: 6px; text-align: center; color: #000; font-weight: bold; box-shadow: 0 0 8px #39ff14;">' + div + '</div>'; }); html += '</div>'; container.innerHTML = html; }
+function displayDivisorType(num, isPrime) { const container = document.getElementById('divisor-type'); if (num === 1) container.innerHTML = '<span class="neon-yellow text-2xl">🔘 نه اول نه مرکب</span>'; else if (isPrime) container.innerHTML = '<span class="neon-green" style="font-size: 24px; display: block;">✨ عدد اول</span><p class="text-gray-300 text-sm mt-2">فقط بر ۱ و خودش بخش‌پذیر است</p>'; else container.innerHTML = '<span class="neon-pink" style="font-size: 24px; display: block;">🔗 عدد مرکب</span><p class="text-gray-300 text-sm mt-2">بیش از دو شمارنده دارد</p>'; }
+function displayDivisorChart(num, divisors) { const container = document.getElementById('divisor-chart-container'); container.style.display = 'block'; const canvas = document.getElementById('divisorCanvas'); const ctx = canvas.getContext('2d'); canvas.width = 600; canvas.height = 300; ctx.fillStyle = 'rgba(10, 10, 20, 0.8)'; ctx.fillRect(0, 0, canvas.width, canvas.height); const barWidth = canvas.width / (divisors.length + 1); const maxHeight = 200; const colors = ['#39ff14', '#00ffff', '#ff10f0', '#ffff00', '#ff7f00']; divisors.forEach((div, index) => { const x = (index + 1) * barWidth; const percentage = (div / num) * 100; const height = (percentage / 100) * maxHeight; ctx.fillStyle = colors[index % colors.length]; ctx.fillRect(x - barWidth / 3, canvas.height - height - 40, barWidth * 0.6, height); ctx.fillStyle = '#e0e0e0'; ctx.font = 'bold 14px Vazirmatn'; ctx.textAlign = 'center'; ctx.fillText(div, x, canvas.height - 10); ctx.fillStyle = colors[index % colors.length]; ctx.fillText(percentage.toFixed(0) + '%', x, canvas.height - height - 20); }); ctx.fillStyle = '#ffff00'; ctx.font = 'bold 18px Vazirmatn'; ctx.fillText('شمارنده‌های عدد ' + num, canvas.width / 2, 30); }
+function clearDivisorResults() { document.getElementById('divisor-list').innerHTML = '<p class="text-gray-400 text-center">منتظر تحلیل...</p>'; document.getElementById('divisor-type').innerHTML = '<p class="text-gray-400">منتظر ورودی...</p>'; document.getElementById('divisor-chart-container').style.display = 'none'; }
+function calculateGCD(a, b) { while (b !== 0) { const temp = b; b = a % b; a = temp; } return a; }
+function computeGCDLCM() { const num1 = parseInt(document.getElementById('gcdlcm-num1').value); const num2 = parseInt(document.getElementById('gcdlcm-num2').value); if (isNaN(num1) || isNaN(num2) || num1 <= 0 || num2 <= 0) { alert('لطفا دو عدد مثبت وارد کنید!'); return; } const gcd = calculateGCD(num1, num2); const lcm = (num1 * num2) / gcd; displayGCDLCMResults(num1, num2, gcd, lcm); }
+function displayGCDLCMResults(num1, num2, gcd, lcm) { const container = document.getElementById('gcdlcm-results'); let html = '<div class="grid md:grid-cols-2 gap-6 mb-6"><div class="card card-7 text-center"><h4 class="text-sm text-gray-300 mb-2">بزرگ‌ترین مقسوم‌علیه مشترک</h4><div class="text-5xl neon-green mb-3">' + gcd + '</div><p class="text-sm text-gray-300 mb-2">ب.م.م(' + num1 + '، ' + num2 + ')</p><p class="text-xs text-gray-400">بزرگ‌ترین عددی که هر دوی آن‌ها را بخش می‌دهد</p></div><div class="card card-8 text-center"><h4 class="text-sm text-gray-300 mb-2">کوچک‌ترین مضرب مشترک</h4><div class="text-5xl neon-cyan mb-3">' + lcm + '</div><p class="text-sm text-gray-300 mb-2">ک.م.م(' + num1 + '، ' + num2 + ')</p><p class="text-xs text-gray-400">کوچک‌ترین عددی که بر هر دوی آن‌ها بخش‌پذیر است</p></div></div>'; const div1 = getDivisors(num1); const div2 = getDivisors(num2); html += '<div class="grid md:grid-cols-2 gap-6 mb-6"><div class="card card-9"><h4 class="text-lg neon-pink mb-3">شمارنده‌های ' + num1 + ':</h4><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px;">'; div1.forEach(d => { html += '<div style="background: rgba(255, 16, 240, 0.3); padding: 8px; border-radius: 4px; text-align: center; border: 1px solid #ff10f0; font-size: 12px;">' + d + '</div>'; }); html += '</div></div><div class="card card-7"><h4 class="text-lg neon-green mb-3">شمارنده‌های ' + num2 + ':</h4><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px;">'; div2.forEach(d => { html += '<div style="background: rgba(57, 255, 20, 0.3); padding: 8px; border-radius: 4px; text-align: center; border: 1px solid #39ff14; font-size: 12px;">' + d + '</div>'; }); html += '</div></div></div>'; const common = div1.filter(d => div2.includes(d)); html += '<div class="card card-8"><h4 class="text-lg neon-cyan mb-3">🔗 شمارنده‌های مشترک:</h4><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 6px;">'; common.forEach(d => { html += '<div style="background: linear-gradient(135deg, #39ff14, #00ffff); padding: 10px; border-radius: 4px; text-align: center; color: #000; font-weight: bold;">' + d + (d === gcd ? ' ⭐' : '') + '</div>'; }); html += '</div></div>'; container.innerHTML = html; }
+function getDivisors(num) { const divisors = []; for (let i = 1; i <= num; i++) if (num % i === 0) divisors.push(i); return divisors; }
+function clearGCDLCM() { document.getElementById('gcdlcm-num1').value = ''; document.getElementById('gcdlcm-num2').value = ''; document.getElementById('gcdlcm-results').innerHTML = '<p class="text-gray-400 text-center">منتظر محاسبه...</p>'; }
+
+// ============================================================================
+// ==================== بخش 14: پخش زنده ====================
+// ============================================================================
+
+let mediaStream = null;
+let mediaRecorder = null;
+let recordedChunks = [];
+
+function openLiveStream() { document.getElementById('live-modal').style.display = 'block'; }
+function closeLiveStream() { document.getElementById('live-modal').style.display = 'none'; stopStream(); }
+async function startScreenShare() { try { stopStream(); mediaStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true }); document.getElementById('live-video').srcObject = mediaStream; alert('✅ اشتراک صفحه شروع شد!'); } catch(err) { alert('خطا: ' + err.message); } }
+async function startCamera() { try { stopStream(); mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true }); document.getElementById('live-video').srcObject = mediaStream; alert('✅ دوربین روشن شد!'); } catch(err) { alert('خطا: ' + err.message); } }
+function stopStream() { if (mediaStream) { mediaStream.getTracks().forEach(track => track.stop()); mediaStream = null; } const video = document.getElementById('live-video'); if (video) video.srcObject = null; if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop(); }
+function startRecording() { if (!mediaStream) { alert('لطفاً ابتدا اشتراک صفحه یا دوربین را روشن کنید!'); return; } recordedChunks = []; mediaRecorder = new MediaRecorder(mediaStream); mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); }; mediaRecorder.onstop = () => { const blob = new Blob(recordedChunks, { type: 'video/webm' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'recording-' + new Date().toISOString() + '.webm'; a.click(); alert('✅ ضبط ذخیره شد!'); }; mediaRecorder.start(); alert('🔴 ضبط شروع شد. برای توقف ضبط، دکمه "توقف" را بزنید.'); }
+
+// ============================================================================
+// ==================== بخش 15: چت پشتیبانی ====================
+// ============================================================================
+
+function toggleChat() { 
+  const chat = document.getElementById('chat-window'); 
+  chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex'; 
+}
+
+function sendMessage() { 
+  const input = document.getElementById('chat-input'); 
+  const msg = input.value.trim(); 
+  if (!msg) return; 
+  const messagesDiv = document.getElementById('chat-messages'); 
+  const userMsg = document.createElement('div'); 
+  userMsg.className = 'message message-user'; 
+  userMsg.textContent = msg; 
+  messagesDiv.appendChild(userMsg); 
+  input.value = ''; 
+  setTimeout(() => { 
+    const botMsg = document.createElement('div'); 
+    botMsg.className = 'message message-bot'; 
+    if (isSupporter) {
+      botMsg.textContent = '✅ پیام شما دریافت شد. پشتیبان پاسخ خواهد داد.';
+    } else {
+      botMsg.textContent = '✅ پیام شما دریافت شد. تیم پشتیبانی در اسرع وقت پاسخ خواهد داد.';
+    }
+    messagesDiv.appendChild(botMsg); 
+    messagesDiv.scrollTop = messagesDiv.scrollHeight; 
+  }, 500); 
+  messagesDiv.scrollTop = messagesDiv.scrollHeight; 
+}
+
+// ============================================================================
+// ==================== بخش 16: اضافه کردن دکمه بخش انضباطی برای ناظم ====================
+// ============================================================================
+
+setTimeout(() => {
+  if (isSupervisor) {
+    const navDiv = document.getElementById('home-nav');
+    if (navDiv && !navDiv.querySelector('.discipline-btn')) {
+      const newBtn = document.createElement('button');
+      newBtn.innerHTML = '⚖️ بخش انضباطی';
+      newBtn.className = 'btn text-sm py-2 discipline-btn';
+      newBtn.style.borderColor = '#ff6b6b';
+      newBtn.style.color = '#ff6b6b';
+      newBtn.onclick = () => showDiscipline();
+      const grid = navDiv.querySelector('.grid');
+      if (grid) grid.appendChild(newBtn);
+    }
+  }
+}, 100);
+</script>
+</body>
+</html>
